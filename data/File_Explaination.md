@@ -1,4 +1,4 @@
-Data should be installed manually into the Folder "data/"
+Data should be downloaded manually into the folder "data/", since some of them exceed the file size limit of 25mb
 
 
 Processed ATAC-seq data and called Peaks -> ImmGenATAC18\_AllOCRsInfo.csv
