@@ -1,0 +1,4 @@
+*.xlsx
+*.txt
+*.csv
+/.venv # let uv handle this
