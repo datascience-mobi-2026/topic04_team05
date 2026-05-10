@@ -3,7 +3,7 @@ Data should be downloaded manually into the folder "data/", since some of them e
 
 Processed ATAC-seq data and called Peaks -> ImmGenATAC18\_AllOCRsInfo.csv
 
-Processed RNA-seq data -> not available for download (?)
+Processed RNA-seq data -> mmc2.csv
 
 QC metrics for ATAC-seq samples -> mmc1.xlsx
 
