@@ -2,4 +2,4 @@
 *.txt
 *.csv
 /.venv # let uv handle this
-scripts/__pycache__/utils.cpython-313.pyc
+__pycache__/
