@@ -3,3 +3,4 @@
 *.csv
 /.venv # let uv handle this
 __pycache__/
+.vscode
