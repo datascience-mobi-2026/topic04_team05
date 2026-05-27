@@ -1,5 +1,16 @@
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
+
+def find_project_root(start: Path) -> Path: #suchen, bis ich den Ordner mit dem Unterordner "data" finde, der die Daten enthält
+    path = start.resolve()
+    while not (path / "data").exists():
+        if path.parent == path:
+            raise RuntimeError("Projekt-Root nicht gefunden")
+        path = path.parent
+    return path
+
+ROOT = find_project_root(Path(__file__).parent)
+
+
 import pandas as pd
 
 
@@ -60,6 +71,11 @@ def load_motif_data(file_path: Path = ROOT / "data" / "ImmGenATAC18_AllTFmotifsI
     return df
 
 def load_datasets(gene_annotation: bool = True, rna_seq: bool = True, atac_seq: bool = True, atac_qc: bool = True, motif_data: bool = True) -> list:
+    """Lädt alle ausgewählten Datensätze und gibt sie als Liste von DataFrames zurück. Die Reihenfolge entspricht den Booleans.
+    Diese Booleans können zur Auswahl der der Datensätze verwendet werden.
+    Standardmäßig werden alle Datensätze geladen."""
+    # Das hier drüber ist ein Docstring, der erklärt, was die Funktion macht.
+    # Diesen markiert man mit drei Anführungszeichen, damit er auch über mehrere Zeilen gehen kann.
     datasets = []
     
     if gene_annotation:
