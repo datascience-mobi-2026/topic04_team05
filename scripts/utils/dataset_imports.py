@@ -106,17 +106,17 @@ def save_df(df: pd.DataFrame, name: str, subfolder: str | None = None, path: Pat
     Save location can be specified via the 'path' as an ABSOLUTE path, be mindful of the current root though!
     """
     if path is None: #use standard path
-        if subfolder is str: #
-            path = Path(root_data / subfolder)
+        if subfolder is not None: #
+            path = Path(root_data / subfolder / name)
         else:
             path = Path(root_data_processed / name)
     path = path.with_suffix(".csv") #ensure proper suffix
-
+    path.parent.mkdir(parents=True, exist_ok=True)
     matching_file_path = next(root_data.rglob(path.name), None) #check if file already exists
     if matching_file_path is not None:
         raise FileExistsError(f"File with specified name already exists at {matching_file_path}")
 
-    df.to_csv(path)
+    df.to_csv(path, index=False)
 
 def fetch_df(name: str, root_dir: Path | None = None) -> pd.DataFrame:
     """
