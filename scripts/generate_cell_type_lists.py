@@ -183,12 +183,16 @@ cell_names_group_5_canonically = group5 & in_rna_and_atac_seq
 cell_names_group_5_and_stromal_macrophages = (group5 | stromal_MFs) & in_rna_and_atac_seq
 cell_names_stromal_macrophages = stromal_MFs & in_rna_and_atac_seq
 cell_names_all_macrophages = {"MF.Alv.Lu", "MF.pIC.Alv.Lu", "MF.microglia.CNS", "MF.PC", "MF.RP.Sp", "MF.LP.SI", "MF.226+II+480lo.PC"} & in_rna_and_atac_seq
+cell_names_entire_tree = cell_names_in_lineage_tree & in_rna_and_atac_seq
+cell_names_not_group_5 = cell_names_in_lineage_tree & in_rna_and_atac_seq - cell_names_group_5_canonically
 
 cell_name_lists = [
     (cell_names_group_5_canonically, "cell_names_group_5_canonically"),
     (cell_names_group_5_and_stromal_macrophages, "cell_names_group_5_and_stromal_macrophages"),
     (cell_names_stromal_macrophages, "cell_names_stromal_macrophages"),
     (cell_names_all_macrophages, "cell_names_all_macrophages"),
+    (cell_names_entire_tree, "cell_names_entire_tree"),
+    (cell_names_not_group_5, "cell_names_not_group_5"),
 ]
 
 for cell_name_list, list_name in cell_name_lists:
