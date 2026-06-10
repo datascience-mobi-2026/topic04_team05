@@ -40,9 +40,9 @@ def plot_2d_scatter_by_category(
     title: str | None = None,
     annotate_points: bool = False,
     figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None,
+    ax: plt.Axes | None = None, # type: ignore
     show_other_in_legend: bool = False,
-) -> plt.Axes:
+) -> plt.Axes: # pyright: ignore[reportPrivateImportUsage]
     """Plot 2D coordinates colored by arbitrary categories."""
 
     if not isinstance(coordinates_df, pd.DataFrame):
@@ -87,8 +87,8 @@ def plot_2d_scatter_by_category(
                     va="bottom",
                 )
 
-    ax.set_xlabel(x_col)
-    ax.set_ylabel(y_col)
+    ax.set_xlabel(str(x_col))
+    ax.set_ylabel(str(y_col))
     ax.set_title(title or f"{x_col} vs. {y_col}")
     ax.legend(title="Category")
     ax.grid(True, linestyle=":", alpha=0.5)
@@ -103,8 +103,8 @@ def plot_pca_scatter_groups(
     pc_y: int = 2,
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None,
-) -> plt.Axes:
+    ax: plt.Axes | None = None, # type: ignore
+) -> plt.Axes: # type: ignore
     """Create a PCA scatter plot for arbitrary named groups."""
 
     if pc_x < 1 or pc_y < 1:
@@ -138,8 +138,8 @@ def plot_pca_scatter_two_groups(
     pc_y: int = 2,
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None,
-) -> plt.Axes:
+    ax: plt.Axes | None = None, # type: ignore
+) -> plt.Axes: # type: ignore
     """Warpper for backwards compatibility"""
     group_name_sets = {
         group_a_label: group_a_names,
