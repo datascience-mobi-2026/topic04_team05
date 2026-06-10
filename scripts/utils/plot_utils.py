@@ -66,8 +66,8 @@ def plot_pca_scatter_two_groups(
         legend_label = category if category != "Other" else "_nolegend_"
 
         ax.scatter(
-            subset[x_col],
-            subset[y_col],
+            subset[pc_x],
+            subset[pc_y],
             label=legend_label,
             color=color,
             alpha=0.75,
@@ -78,8 +78,8 @@ def plot_pca_scatter_two_groups(
         if annotate_cells:
             for cell_name, row in subset.iterrows():
                 ax.text(
-                    row[x_col],
-                    row[y_col],
+                    row[pc_x],
+                    row[pc_y],
                     str(cell_name),
                     fontsize=8,
                     ha="left",
