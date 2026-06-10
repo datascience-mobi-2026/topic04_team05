@@ -4,128 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.decomposition import PCA
 from typing import Iterable
-from collections.abc import Iterable, Mapping
 
-def assign_groups_from_name_sets(
-    index: pd.Index,
-    group_name_sets: Mapping[str, Iterable[str]],
-    default_label: str = "Other",
-) -> pd.Series:
-    """Assign each index entry to the first matching named group."""
-    
-    group_sets = {
-        group_name: set(names)
-        for group_name, names in group_name_sets.items()
-    }
-
-    categories = []
-
-    for name in index:
-        assigned_group = default_label
-
-        for group_name, names in group_sets.items():
-            if name in names:
-                assigned_group = group_name
-                break
-
-        categories.append(assigned_group)
-
-    return pd.Series(categories, index=index, name="category")
-
-def plot_2d_scatter_by_category(
-    coordinates_df: pd.DataFrame,
-    x_col: str | int,
-    y_col: str | int,
-    categories: pd.Series,
-    title: str | None = None,
-    annotate_points: bool = False,
-    figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None, # type: ignore
-    show_other_in_legend: bool = False,
-) -> plt.Axes: # pyright: ignore[reportPrivateImportUsage]
-    """Plot 2D coordinates colored by arbitrary categories."""
-
-    if not isinstance(coordinates_df, pd.DataFrame):
-        raise TypeError("coordinates_df must be a pandas DataFrame.")
-
-    if coordinates_df.empty:
-        raise ValueError("coordinates_df must not be empty.")
-
-
-    df = coordinates_df.copy()
-    df["category"] = categories
-
-    if ax is None:
-        _, ax = plt.subplots(figsize=figsize)
-
-    unique_categories = list(pd.unique(df["category"]))
-
-    for category in unique_categories:
-        subset = df[df["category"] == category]
-
-        legend_label = category
-        if category == "Other" and not show_other_in_legend:
-            legend_label = "_nolegend_"
-
-        ax.scatter(
-            subset[x_col],
-            subset[y_col],
-            label=legend_label,
-            alpha=0.75,
-            s=40,
-            edgecolor="none",
-        )
-
-        if annotate_points:
-            for cell_name, row in subset.iterrows():
-                ax.text(
-                    row[x_col],
-                    row[y_col],
-                    str(cell_name),
-                    fontsize=8,
-                    ha="left",
-                    va="bottom",
-                )
-
-    ax.set_xlabel(str(x_col))
-    ax.set_ylabel(str(y_col))
-    ax.set_title(title or f"{x_col} vs. {y_col}")
-    ax.legend(title="Category")
-    ax.grid(True, linestyle=":", alpha=0.5)
-
-    return ax
-
-def plot_pca_scatter_groups(
-    pca_df: pd.DataFrame,
-    group_name_sets: Mapping[str, Iterable[str]],
-    title: str | None = None,
-    pc_x: int = 1,
-    pc_y: int = 2,
-    annotate_cells: bool = False,
-    figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None, # type: ignore
-) -> plt.Axes: # type: ignore
-    """Create a PCA scatter plot for arbitrary named groups."""
-
-    if pc_x < 1 or pc_y < 1:
-        raise ValueError("pc_x and pc_y must be positive 1-based integers.")
-
-    categories = assign_groups_from_name_sets(
-        index=pca_df.index,
-        group_name_sets=group_name_sets,
-        default_label="Other",
-    )
-
-    return plot_2d_scatter_by_category(
-        coordinates_df=pca_df,
-        x_col=pc_x,
-        y_col=pc_y,
-        categories=categories,
-        title=title or f"PCA Scatterplot: {pc_x} vs. {pc_y}",
-        annotate_points=annotate_cells,
-        figsize=figsize,
-        ax=ax,
-    )
 
 def plot_pca_scatter_two_groups(
     pca_input_df: pd.DataFrame,
@@ -138,21 +17,127 @@ def plot_pca_scatter_two_groups(
     pc_y: int = 2,
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
-    ax: plt.Axes | None = None, # type: ignore
-) -> plt.Axes: # type: ignore
-    """Warpper for backwards compatibility"""
-    group_name_sets = {
-        group_a_label: group_a_names,
-        group_b_label: group_b_names,
+    ax: plt.Axes | None = None,
+) -> plt.Axes:
+    """Create a PCA scatter plot for two named groups.
+
+    Parameters
+    ----------
+    pca_input_df : pandas.DataFrame
+        Numeric input data used for PCA. Each row represents an observation
+        and row labels are used to match group membership.
+    group_a_names : Iterable[str]
+        Row labels belonging to the first group.
+    group_b_names : Iterable[str]
+        Row labels belonging to the second group.
+    title : str | None, optional
+        Plot title. If None, a default title is generated.
+    group_a_label : str, optional
+        Legend label for the first group.
+    group_b_label : str, optional
+        Legend label for the second group.
+    pc_x : int, optional
+        Principal component to plot on the x axis (1-based index).
+    pc_y : int, optional
+        Principal component to plot on the y axis (1-based index).
+    annotate_cells : bool, optional
+        If True, write each cell name next to its plotted point.
+    figsize : tuple[int, int], optional
+        Figure size used when creating a new axes.
+    ax : matplotlib.axes.Axes | None, optional
+        Existing axes to draw on. If None, a new figure and axes are created.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes containing the scatter plot.
+
+    Raises
+    ------
+    TypeError
+        If `pca_input_df` is not a pandas DataFrame.
+    ValueError
+        If `pca_input_df` is empty or requested principal components are not available.
+    """
+
+    if pc_x < 1 or pc_y < 1:
+        raise ValueError("pc_x and pc_y must be positive 1-based integers.")
+
+    if not isinstance(pca_input_df, pd.DataFrame):
+        raise TypeError("pca_input_df must be a pandas DataFrame.")
+
+    if pca_input_df.empty:
+        raise ValueError("pca_input_df must not be empty.")
+
+    max_pc = max(pc_x, pc_y)
+    available_components = min(pca_input_df.shape[0], pca_input_df.shape[1])
+    if max_pc > available_components:
+        raise ValueError(
+            f"Requested PC{max_pc}, but only {available_components} principal components are available."
+        )
+
+    pca = PCA(n_components=max_pc)
+    pca_coords = pca.fit_transform(pca_input_df)
+    df = pd.DataFrame(
+        pca_coords,
+        index=pca_input_df.index.copy(),
+        columns=[f"PC{i + 1}" for i in range(max_pc)],
+    )
+
+    x_col = f"PC{pc_x}"
+    y_col = f"PC{pc_y}"
+    group_a = set(group_a_names)
+    group_b = set(group_b_names)
+
+    categories = []
+    for cell_name in df.index:
+        if cell_name in group_a:
+            categories.append(group_a_label)
+        elif cell_name in group_b:
+            categories.append(group_b_label)
+        else:
+            categories.append("Other")
+
+    df = df.assign(category=categories)
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=figsize)
+
+    colors = {
+        group_a_label: "tab:blue",
+        group_b_label: "tab:orange",
+        "Other": "lightgray",
     }
 
-    return plot_pca_scatter_groups(
-        pca_df=pca_input_df,
-        group_name_sets=group_name_sets,
-        title=title,
-        pc_x=pc_x,
-        pc_y=pc_y,
-        annotate_cells=annotate_cells,
-        figsize=figsize,
-        ax=ax,
-    )
+    for category, color in colors.items():
+        subset = df[df["category"] == category]
+        if subset.empty:
+            continue
+        legend_label = category if category != "Other" else "_nolegend_"
+        ax.scatter(
+            subset[x_col],
+            subset[y_col],
+            label=legend_label,
+            color=color,
+            alpha=0.75,
+            s=40,
+            edgecolor="none",
+        )
+        if annotate_cells:
+            for cell_name, row in subset.iterrows():
+                ax.text(
+                    row[x_col],
+                    row[y_col],
+                    str(cell_name),
+                    fontsize=8,
+                    ha="left",
+                    va="bottom",
+                )
+
+    ax.set_xlabel(x_col)
+    ax.set_ylabel(y_col)
+    ax.set_title(title or f"PCA Scatterplot: {x_col} vs. {y_col}")
+    ax.legend(title="Category")
+    ax.grid(True, linestyle=":", alpha=0.5)
+
+    return ax
