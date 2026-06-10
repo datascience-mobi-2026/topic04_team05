@@ -19,46 +19,7 @@ def plot_pca_scatter_two_groups(
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None,
 ) -> plt.Axes:
-    """Create a PCA scatter plot for two named groups.
-
-    Parameters
-    ----------
-    pca_input_df : pandas.DataFrame
-        Numeric input data used for PCA. Each row represents an observation
-        and row labels are used to match group membership.
-    group_a_names : Iterable[str]
-        Row labels belonging to the first group.
-    group_b_names : Iterable[str]
-        Row labels belonging to the second group.
-    title : str | None, optional
-        Plot title. If None, a default title is generated.
-    group_a_label : str, optional
-        Legend label for the first group.
-    group_b_label : str, optional
-        Legend label for the second group.
-    pc_x : int, optional
-        Principal component to plot on the x axis (1-based index).
-    pc_y : int, optional
-        Principal component to plot on the y axis (1-based index).
-    annotate_cells : bool, optional
-        If True, write each cell name next to its plotted point.
-    figsize : tuple[int, int], optional
-        Figure size used when creating a new axes.
-    ax : matplotlib.axes.Axes | None, optional
-        Existing axes to draw on. If None, a new figure and axes are created.
-
-    Returns
-    -------
-    matplotlib.axes.Axes
-        The axes containing the scatter plot.
-
-    Raises
-    ------
-    TypeError
-        If `pca_input_df` is not a pandas DataFrame.
-    ValueError
-        If `pca_input_df` is empty or requested principal components are not available.
-    """
+    """Create a PCA scatter plot for two named groups."""
 
     if pc_x < 1 or pc_y < 1:
         raise ValueError("pc_x and pc_y must be positive 1-based integers.")
@@ -69,23 +30,11 @@ def plot_pca_scatter_two_groups(
     if pca_input_df.empty:
         raise ValueError("pca_input_df must not be empty.")
 
-    max_pc = max(pc_x, pc_y)
-    available_components = min(pca_input_df.shape[0], pca_input_df.shape[1])
-    if max_pc > available_components:
-        raise ValueError(
-            f"Requested PC{max_pc}, but only {available_components} principal components are available."
-        )
-
-    pca = PCA(n_components=max_pc)
-    pca_coords = pca.fit_transform(pca_input_df)
-    df = pd.DataFrame(
-        pca_coords,
-        index=pca_input_df.index.copy(),
-        columns=[f"PC{i + 1}" for i in range(max_pc)],
-    )
-
     x_col = f"PC{pc_x}"
     y_col = f"PC{pc_y}"
+
+    df = pca_input_df.copy()
+
     group_a = set(group_a_names)
     group_b = set(group_b_names)
 
@@ -113,7 +62,9 @@ def plot_pca_scatter_two_groups(
         subset = df[df["category"] == category]
         if subset.empty:
             continue
+
         legend_label = category if category != "Other" else "_nolegend_"
+
         ax.scatter(
             subset[x_col],
             subset[y_col],
@@ -123,6 +74,7 @@ def plot_pca_scatter_two_groups(
             s=40,
             edgecolor="none",
         )
+
         if annotate_cells:
             for cell_name, row in subset.iterrows():
                 ax.text(
