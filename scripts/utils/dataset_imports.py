@@ -119,12 +119,17 @@ def save_df(df: pd.DataFrame, name: str, subfolder: str | None = None, path: Pat
     path = path.with_suffix(".csv")
     path.parent.mkdir(parents=True, exist_ok=True)
     matching_file_path = next(root_data.rglob(path.name), None)
-    if matching_file_path is not None:
-        raise FileExistsError(
-            f"A file named '{path.name}' already exists at '{matching_file_path}'. "
-            "Choose a different name or target path."
-        )
 
+    try:
+        if matching_file_path is not None:
+            raise FileExistsError(
+                f"A file named '{path.name}' already exists at '{matching_file_path}'. "
+                "Choose a different name or target path."
+            )
+    except FileExistsError as e:
+        print(e)
+        return None
+    
     df.to_csv(path, index=False)
 
 def fetch_df(name: str, root_dir: Path | None = None) -> pd.DataFrame:
@@ -191,10 +196,6 @@ if __name__ == "__main__":
                  [df_atac_seq, "df_atac_seq"], 
                  [df_atac_qc, "df_atac_qc"], 
                  [df_motif_data, "df_motif_data"]]:
-        try:
-            save_df(df=pair[0], name=pair[1])
-        except FileExistsError as e:
-            print(e)
-            continue
+        save_df(df=pair[0], name=pair[1])
     df_atac_seq = fetch_df("df_atac_seq")
     print(df_atac_seq.head())
