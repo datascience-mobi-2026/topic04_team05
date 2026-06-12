@@ -90,3 +90,16 @@ df_atac_seq_genomic_region.insert(
 )
 
 save_df(df_atac_seq_genomic_region, "df_atac_seq_with_genomic_regions")
+
+##
+#Erstelle einen df, der nur die Celltypes enthält, die sowohl in ATAC als auch RNA seq enthalten sind
+##
+df_atac_seq_genomic_region_metadata = df_atac_seq_genomic_region.loc[:, df_atac_seq_genomic_region.columns[0:9]]
+
+cell_names_in_atac_and_rna_seq = fetch_cell_list("cell_names_in_rna_and_atac_seq")
+
+df_atac_seq_genomic_region_cell_columns = df_atac_seq_genomic_region.loc[:, df_atac_seq_genomic_region.columns.isin(cell_names_in_atac_and_rna_seq)]
+
+df_atac_seq_genomic_region_restricted = pd.concat([df_atac_seq_genomic_region_metadata, df_atac_seq_genomic_region_cell_columns], axis=1)
+
+save_df(df_atac_seq_genomic_region_restricted, "df_atac_seq_with_genomic_regions_filtered")

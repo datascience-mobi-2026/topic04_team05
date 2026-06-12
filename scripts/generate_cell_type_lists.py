@@ -193,6 +193,7 @@ cell_name_lists = [
     (cell_names_all_macrophages, "cell_names_all_macrophages"),
     (cell_names_entire_tree, "cell_names_entire_tree"),
     (cell_names_not_group_5, "cell_names_not_group_5"),
+    (in_rna_and_atac_seq, "cell_names_in_rna_and_atac_seq")
 ]
 
 for cell_name_list, list_name in cell_name_lists:
