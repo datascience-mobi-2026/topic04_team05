@@ -1,0 +1,92 @@
+from utils.dataset_imports import *
+import numpy as np
+import pandas as pd
+###Jans version der annotierten atac-Daten importieren
+
+df_gene_annotation = fetch_df("df_gene_annotation")
+df_atac_seq = fetch_df("df_atac_seq_new_blacklist")
+
+# Funktion, um Chromosomenangaben aus beiden Dataframes anzugleichen
+def clean_chrom(chrom_val): 
+    c = str(chrom_val).strip() 
+    if c.isdigit() or c in ['X', 'Y', 'MT', 'M']: 
+        return f"chr{c}"
+    return c
+
+fast_lookup = {}
+for (gen, chrom), group in df_gene_annotation.groupby(['gene_symbol', 'chrom']):
+    clean_gen_key = str(gen).strip().upper()  
+    clean_chrom_key = clean_chrom(chrom)
+    
+    key = (clean_gen_key, clean_chrom_key)
+    
+    fast_lookup[key] = {
+        'starts': group['txStart'].values,
+        'ends': group['txEnd'].values,
+        'exon_Starts': str(group['exonStarts'].iloc[0]),
+        'exon_Ends': str(group['exonEnds'].iloc[0]),
+    }
+
+df_atac_seq_genomic_region = df_atac_seq.copy()
+
+def genomic_region_calculation(Atac):
+    summit = Atac['Summit']
+    gene_string = Atac['genes.within.100Kb']
+    chrom = clean_chrom(Atac['chrom']) 
+    
+    if pd.isna(gene_string) or str(gene_string).strip() == '':
+        return "intergenic"
+    
+    gene_list = [g.strip().upper() for g in str(gene_string).split(',')]
+
+    all_starts = []
+    all_ends = []
+    all_exon_starts = []
+    all_exon_ends = []
+    
+    for gen in gene_list:
+        key = (gen, chrom)
+        if key in fast_lookup:
+            all_starts.append(fast_lookup[key]['starts'].min())
+            all_ends.append(fast_lookup[key]['ends'].max())
+            all_exon_starts.append(fast_lookup[key]['exon_Starts'])
+            all_exon_ends.append(fast_lookup[key]['exon_Ends'])
+            
+    if not all_starts:
+        return np.nan 
+
+    for x in range(len(all_starts)): 
+        s = all_starts[x]
+        e = all_ends[x]
+        
+        # Liegt der Peak im Genbereich?
+        if (s <= summit <= e) or (e <= summit <= s):
+            raw_starts = all_exon_starts[x]
+            raw_ends = all_exon_ends[x]
+            
+            current_exon_starts = [int(i) for i in raw_starts.split(',') if i.strip().isdigit()]
+            current_exon_ends = [int(i) for i in raw_ends.split(',') if i.strip().isdigit()]
+            
+            # Jetzt gehen wir sauber die Exon-Grenzwerte durch
+            for i in range(len(current_exon_ends)):
+                ee = current_exon_ends[i]
+                es = current_exon_starts[i]
+                if (es <= summit <= ee) or (ee <= summit <= es): 
+                    return "exon"
+            
+            # Wenn kein Exon getroffen wurde, aber das Gen gematched hat -> Intron
+            return "intron"
+            
+    return "intergenic"
+genomic_regions = df_atac_seq_genomic_region.apply(
+    genomic_region_calculation,
+    axis=1
+)
+
+df_atac_seq_genomic_region.insert(
+    loc=8,
+    column="genomic_region",
+    value=genomic_regions
+)
+
+save_df(df_atac_seq_genomic_region, "df_atac_seq_with_genomic_regions")
