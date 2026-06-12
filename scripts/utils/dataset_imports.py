@@ -179,12 +179,22 @@ def fetch_cell_list(name: str, root_dir: Path | None = None) -> set:
 
 
 
+
+
 # Testing
 if __name__ == "__main__":
     df_gene_annotation, df_rna_seq, df_atac_seq, df_atac_qc, df_motif_data = load_datasets()
     for dataset in [df_gene_annotation, df_rna_seq, df_atac_seq, df_atac_qc, df_motif_data]:
         print(dataset.shape)
-    for pair in [[df_gene_annotation, "df_gene_annotation"], [df_rna_seq, "df_rna_seq"], [df_atac_seq, "df_atac_seq"], [df_atac_qc, "df_atac_qc"], [df_motif_data, "df_motif_data"]]:
-        save_df(df=pair[0], name=pair[1])
+    for pair in [[df_gene_annotation, "df_gene_annotation"], 
+                 [df_rna_seq, "df_rna_seq"], 
+                 [df_atac_seq, "df_atac_seq"], 
+                 [df_atac_qc, "df_atac_qc"], 
+                 [df_motif_data, "df_motif_data"]]:
+        try:
+            save_df(df=pair[0], name=pair[1])
+        except FileExistsError as e:
+            print(e)
+            continue
     df_atac_seq = fetch_df("df_atac_seq")
     print(df_atac_seq.head())
