@@ -178,6 +178,8 @@ print(group5 - cell_names_in_rna_seq, "\n")
 #sets filtered for occurence in ATAC-seq and RNA-seq data
 
 in_rna_and_atac_seq = cell_names_in_rna_seq & cell_names_in_atac_seq
+print("Cells in RNA and ATAC seq")
+print(in_rna_and_atac_seq)
 
 cell_names_group_5_canonically = group5 & in_rna_and_atac_seq
 cell_names_group_5_and_stromal_macrophages = (group5 | stromal_MFs) & in_rna_and_atac_seq
