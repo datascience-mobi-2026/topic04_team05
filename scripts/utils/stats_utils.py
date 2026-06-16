@@ -6,6 +6,7 @@ from scipy.spatial.distance import pdist
 from scipy.cluster.hierarchy import linkage, fcluster
 from sklearn.metrics import f1_score, adjusted_mutual_info_score, precision_score, recall_score
 from typing import Iterable, Any
+from tqdm.auto import tqdm
 
 
 def _get_pc_bump(df_pcs: pd.DataFrame) -> int:
@@ -75,53 +76,104 @@ def get_pcs_sorted_by_difference(
     ordered_df.columns = renamed_columns
     return ordered_df
 
+def generate_hierarchical_cluster_labels(
+    df: pd.DataFrame,
+    metrics: Iterable[str] = ("euclidean", "cosine", "correlation"),
+    linkage_methods: Iterable[str] = ("single", "complete", "average", "ward"),
+    max_k: int = 5,
+    only_one_k: bool = False,
+) -> dict[tuple[str, str, int], pd.Series]:
+    """Generate hierarchical clustering labels for metric/linkage/k combinations."""
+    cluster_label_dict = {}
+
+    total_steps = len(tuple(metrics)) * len(tuple(linkage_methods))
+
+    with tqdm(total=total_steps, desc="Hierarchical clustering") as pbar:
+        for metric in metrics:
+            dist = pdist(df.to_numpy(), metric=metric)
+
+            for method in linkage_methods:
+                pbar.set_postfix(metric=metric, linkage=method)
+
+                Z = linkage(dist, method=method)
+                
+                if only_one_k == False:
+                    for k in range(2, max_k + 1):
+                        cluster_labels = fcluster(
+                            Z,
+                            t=k,
+                            criterion="maxclust",
+                        )
+
+                        cluster_label_dict[(metric, method, k)] = pd.Series(
+                            cluster_labels,
+                            index=df.index,
+                            name=f"{metric}_{method}_k{k}",
+                        )
+                elif only_one_k == True:
+                    cluster_labels = fcluster(
+                            Z,
+                            t=max_k,
+                            criterion="maxclust",
+                        )
+                    
+                    cluster_label_dict[(metric, method, max_k)] = pd.Series(
+                            cluster_labels,
+                            index=df.index,
+                            name=f"{metric}_{method}_k{max_k}",
+                        )
+                else:
+                    raise ValueError("Enter either only_one_k=True/False")
+
+                pbar.update(1)
+
+    return cluster_label_dict
+
 def find_ideal_dendrogram(
     cells_df: pd.DataFrame,
     target_cells: Iterable[str],
     metrics: Iterable[str] = ("euclidean", "cosine", "correlation"),
     linkage_methods: Iterable[str] = ("single", "complete", "average", "ward"),
-    max_k: int = 5, #max number of possible clusters
+    max_k: int = 5,
 ) -> pd.DataFrame:
-    """Search combinations of distance metric, linkage and k to find clusters
-    that best recover target_cells. Returns a DataFrame of results.
-    """
+    """Search metric/linkage/k combinations for clusters recovering target_cells."""
     results = []
 
-    is_target = cells_df.index.isin(set(target_cells))
+    is_target = pd.Series(
+        cells_df.index.isin(set(target_cells)),
+        index=cells_df.index,
+    )
 
-    for metric in metrics:
-        # pdist typing stubs may not accept string metric names; ignore type check here
-        dist = pdist(cells_df.to_numpy(), metric=metric)  # type: ignore[arg-type]
+    cluster_label_dict = generate_hierarchical_cluster_labels(
+        df=cells_df,
+        metrics=metrics,
+        linkage_methods=linkage_methods,
+        max_k=max_k,
+        only_one_k=False,
+    )
 
-        for method in linkage_methods:
-            Z = linkage(dist, method=method)
+    for (metric, method, k), cluster_labels in cluster_label_dict.items():
+        for cluster in sorted(cluster_labels.unique()):
+            pred = cluster_labels == cluster
+            true = is_target
 
-            for k in range(2, max_k + 1):
-                cluster_labels = fcluster(Z, t=k, criterion="maxclust")
+            results.append(
+                {
+                    "metric": metric,
+                    "linkage": method,
+                    "k": k,
+                    "cluster": int(cluster),
+                    "ami": float(adjusted_mutual_info_score(true, pred)),
+                    "precision": float(precision_score(true, pred, zero_division=0)),
+                    "recall": float(recall_score(true, pred, zero_division=0)),
+                    "f1": float(f1_score(true, pred, zero_division=0)),
+                    "n_cluster": int(pred.sum()),
+                    "n_target": int(true.sum()),
+                    "n_overlap": int((pred & true).sum()),
+                }
+            )
 
-                for cluster in set(cluster_labels):
-                    pred = cluster_labels == cluster
-                    true = is_target
-
-                    f1 = f1_score(true, pred)
-                    ami = adjusted_mutual_info_score(true, pred)
-                    precision = precision_score(true, pred)
-                    recall = recall_score(true, pred)
-
-                    results.append(
-                        {
-                            "metric": metric,
-                            "linkage": method,
-                            "k": k,
-                            "cluster": int(cluster),
-                            "ami": float(ami),
-                            "precision": float(precision),
-                            "recall": float(recall),
-                            "f1": float(f1),
-                            "n_cluster": int(pred.sum()),
-                            "n_target": int(true.sum()),
-                            "n_overlap": int((pred & true).sum()),
-                        }
-                    )
-
-    return pd.DataFrame(results).sort_values("f1", ascending=False).reset_index(drop=True)
+    return (
+        pd.DataFrame(results)
+        .reset_index(drop=True)
+    )
