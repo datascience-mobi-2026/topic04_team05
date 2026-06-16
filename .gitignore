@@ -1,6 +1,7 @@
 *.xlsx
 *.txt
-*.csv
 /.venv # let uv handle this
 __pycache__/
 .vscode
+/data/raw/*
+/data/processed/*
