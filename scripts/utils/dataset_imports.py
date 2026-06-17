@@ -103,7 +103,7 @@ def load_datasets(
 
     return datasets
 
-def save_df(df: pd.DataFrame, name: str, subfolder: str | None = None, path: Path | None = None) -> None:
+def save_df(df: pd.DataFrame, name: str, subfolder: str | None = None, path: Path | None = None, write_index: bool = False) -> None:
     """
     Save a dataframe as a CSV file.
 
@@ -130,7 +130,7 @@ def save_df(df: pd.DataFrame, name: str, subfolder: str | None = None, path: Pat
         print(e)
         return None
     
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=write_index)
 
 def fetch_df(name: str, root_dir: Path | None = None) -> pd.DataFrame:
     """
