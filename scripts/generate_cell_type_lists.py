@@ -144,6 +144,8 @@ stromal_MFs = {
     "MF.microglia.CNS",
     "MF.PC",
     "MF.RP.Sp",
+    'MF.Fem.PC',
+    'MF.ICAM+480hi.PC'
 }
 
 df_rna_seq = fetch_df("df_rna_seq")
