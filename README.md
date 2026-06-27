@@ -13,18 +13,61 @@ As a form of dimensionality reduction we utilized principle component analysis (
 
 K-means clustering is already able to construct clusters, distinguishing myeloid cells, stem and progenitor cells, B-cells, and T-cells with fairly high accuracy. 
 <p align="center">
-  <img src="data/figures/1.3_PCA_Scatterplot_k-Means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-Means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
+  <img src="data/figures/1.3_PCA_Scatterplot_k-means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
 </p>
 With the exception of plasmacytoid dendric cells (DC.pDC.Sp), multipotent progenitors of the myeloid line (MPP3.48+.BM) and short-term hematopoietic stem cells (STHSC.150-.BM) all cells we initially included in our category of "Myeloid Cells" are part of a single cluster with no other cells present. 
 
-Hierarchical clustering allows for a more fine-grained clustering approach and visualization of the multidimensional PC-space. After extensive comparison of linkage methods, distance metrics and number of clusters via silhouette-score analysis and qualitative comparison with k-Means clustering, correlation distance with average linkage was chosen to generate the shown clusters. It should be noted, that clustering remained fairly similar across different metrics and linkage methods, especially with low cluster numbers. 
+Hierarchical clustering allows for a more fine-grained clustering approach and visualization of the multidimensional PC-space. After extensive comparison of linkage methods, distance metrics and number of clusters via silhouette-score analysis and qualitative comparison with k-means clustering, correlation distance with average linkage was chosen to generate the shown clusters. It should be noted, that clustering remained fairly similar across different metrics and linkage methods, especially with low cluster numbers. 
 <p align="center">
   <img src="data/figures/1.3_Heatmap_with_cell_clusters.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
 </p>
 
-Remarkably, most of the clusters correspond to meaningful biologically distinct groups of cells. With the exception of pericytes (IAP.SLN) all differentiated myeloid cells are sorted into three subclusters, corresponding to dendritic cells (DCs), granulocytes (GNs), and macrophages (MFs) and monocytes (Mos). 
+Remarkably, most of the clusters correspond to meaningful biologically distinct groups of cells. With the exception of pericytes (IAP.SLN) all differentiated myeloid cells are sorted into three subclusters, corresponding to dendritic cells (DCs), granulocytes (GNs), and macrophages (MFs) and monocytes (Mos). Additionally, we categorized plasmacytoid DCs as an individual cluster, because of separate position within k-means Clustering and their categorization as a single cell cluster in many other clustering configurations.
 
 ## CRE Classification
+Two methods were utilized to identify OCRs specifically associated with myeloid cells: Clustering methods, clustering a subset of the OCRs and analysis of the loadings of our PCs that successfully segregated the cell types into biologically meaningful clusters.
+### CRE Classification by clustering
+To reduce biological noise and keep computational load at a reasonable level, we tested multiple strategies to preselect informative OCR subsets. While selection based on variance and ANOVA F-statistics did not yield clearly interpretable OCR clusters, selecting the top OCRs by Gini coefficient produced more coherent clustering results. We therefore used the top 90% quantile of OCRs ranked by Gini coefficient for further analysis.
+
+Initial attempts to cluster OCRs directly based on accessibility across individual cell types, or in PCA spaces derived from these individual cell-type profiles, did not result in stable or biologically interpretable cluster structures. However, the preceding cell type clustering analysis showed that related cell types grouped together in OCR-based PCA space, indicating that OCR accessibility variation is organized along broader lineage-associated axes. We therefore used this observation to construct a biologically informed dimensionality reduction for OCR clustering.
+
+Instead of representing each OCR by its accessibility across all individual cell types, we aggregated closely related cell types into lineage-level groups corresponding with the derived clusters and calculated the mean accessibility of each OCR within each group. This transformed each OCR into a lower-dimensional lineage-level accessibility profile. This approach preserves major biological accessibility patterns while reducing noise from individual cell-type variation and avoids forcing OCR clustering in a high-dimensional representation that did not yield interpretable results.
+
+After using silhouette-analysis to determine suitable numbers of clusters and visual inspection of corresponding heatmaps, we chose 8 as the appropriate number of clusters. A heatmap of the cluster centroids and their mean accessibility within each group showed that certain centroids can be associated with distinct biologically meaningful groups of cells. E.g. centroids 1 and 5 correspond to most myeloid cells and centroid 4 appears to consist of OCRs particularly accessible in plasmacytoid DCs. 
+
+<p align="center">
+  <img src="data/figures/1.4_kmeans_Centroids_Heatmap.png" alt="Heatmap of the average accessibility of k-means derived cluster centroids in distinct cell groups." width="700">
+</p>
+
+To verify the biological consistency and robustness of this clustering approach, we compared it to hierarchical clustering methods using the same dimensionality reduction technique and number of clusters. For instance average linkage with correlation distance also produced a heatmap where centroids are clearly overly accessible in certain subgroups of cells.
+
+<p align="center">
+  <img src="data/figures/1.4_hierarchical_Centroids_Heatmap.png" alt="Heatmap of the average accessibility of cluster centroids in distinct cell groups derived by average linkage using correlation distance." width="700">
+</p>
+
+The cluster indices assigned by k-means and hierarchical clustering are arbitrary and therefore not directly comparable. To compare both approaches, we reordered the cluster centroids such that the total correlation distance between matched centroids was minimized.
+
+After this alignment, most centroids from one method could be matched to a highly similar centroid from the other method. This is visible in the correlation distance matrix, where the main diagonal mostly contains values close to 0. Since a correlation distance near 0 indicates strong positive correlation, this suggests that both clustering approaches recovered largely consistent centroid patterns.
+
+<p align="center">
+  <img src="data/figures/1.4_correlation_distance_matric_centroids.png" alt="Correlation distance matrix between centroids of k-means and hierarchical clustering. Arranged in a way, to minimize distance on the main diagonal." width="700">
+</p>
+
+The exceptions to this general trend can also be explained relatively straightforward way. K-means clustering produced two centroids with increased accessibility in myeloid cells (clusters 1 and 5). In contrast, hierarchical clustering yielded only one cluster representing this specific pattern (cluster 8.) This explains the high correlation between k-means cluster 5 and hierarchical cluster 8.
+
+The lack of strong positive correlation for the sixth element on the main diagonal is also interpretable. In this case, the value of 0.45 in the same column would be the most appropriate match for the diagonal. This reflects a difference in how the two methods separated lymphoid-associated patterns: k-means produced a single cluster (2) covering both T cells and ILCs, whereas hierarchical clustering separated these into cluster 1 for T cells and cluster 2 for ILCs.
+
+Based on these results, we selected k-means clusters 1 and 5 and hierarchical cluster 8 as OCR sets potentially relevant for myeloid differentiation. In addition, we selected k-means cluster 4 and hierarchical cluster 6, both of which showed particularly high accessibility in plasmacytoid DCs, to further investigate the unusual behavior of this cell type compared with other differentiated myeloid cells.
+
+Finally, we assessed the quality of our OCR selection by testing whether the selected OCRs showed increased accessibility in the corresponding cell group, either myeloid cells or pDCs, compared with all other cell types. For each OCR, we calculated the row-wise z-transformed mean accessibility difference between the cell group of interest and all remaining cell types. We then compared this effect distribution between selected OCRs and all non-selected OCRs.
+
+<p align="center">
+  <img src="data/figures/1.4_violin_plots_OCR_accesibility_enrichment.png" alt="Violin plot showing that selected myeloid and pDC OCRs have higher cell-type-specific accessibility than non-selected OCRs." width="700">
+</p>
+
+### CRE Classification by PCA loading analysis
+
+
 ## Constistency between Modalitites
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
