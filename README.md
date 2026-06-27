@@ -36,7 +36,7 @@ Instead of representing each OCR by its accessibility across all individual cell
 After using silhouette-analysis to determine suitable numbers of clusters and visual inspection of corresponding heatmaps, we chose 8 as the appropriate number of clusters. A heatmap of the cluster centroids and their mean accessibility within each group showed that certain centroids can be associated with distinct biologically meaningful groups of cells. E.g. centroids 1 and 5 correspond to most myeloid cells and centroid 4 appears to consist of OCRs particularly accessible in plasmacytoid DCs. 
 
 <p align="center">
-  <img src="data/figures/1.4_kmeans_Centroids_Heatmap.png" alt="Heatmap of the average accessibility of k-means derived cluster centroids in distinct cell groups." width="700">
+  <img src="data/figures/1.4_kMeans_Centroids_Heatmap.png" alt="Heatmap of the average accessibility of k-means derived cluster centroids in distinct cell groups." width="700">
 </p>
 
 To verify the biological consistency and robustness of this clustering approach, we compared it to hierarchical clustering methods using the same dimensionality reduction technique and number of clusters. For instance average linkage with correlation distance also produced a heatmap where centroids are clearly overly accessible in certain subgroups of cells.
