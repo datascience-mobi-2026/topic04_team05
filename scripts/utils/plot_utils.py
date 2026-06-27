@@ -42,6 +42,9 @@ def plot_2d_scatter_by_category(
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
     show_other_in_legend: bool = False,
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8,
 ) -> plt.Axes: # pyright: ignore[reportPrivateImportUsage]
     """Plot 2D coordinates colored by arbitrary categories."""
 
@@ -82,13 +85,18 @@ def plot_2d_scatter_by_category(
                     row[x_col],
                     row[y_col],
                     str(cell_name),
-                    fontsize=8,
+                    fontsize=annotation_fontsize,
                     ha="left",
                     va="bottom",
                 )
 
-    ax.set_xlabel(str(x_col))
-    ax.set_ylabel(str(y_col))
+    if x_label is None:
+        x_label = str(x_col)
+    if y_label is None:
+        y_label = str(y_col)
+
+    ax.set_xlabel(x_label)
+    ax.set_ylabel(y_label)
     ax.set_title(title or f"{x_col} vs. {y_col}")
     ax.legend(title="Category")
     ax.grid(True, linestyle=":", alpha=0.5)
@@ -104,6 +112,9 @@ def plot_pca_scatter_groups(
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8
 ) -> plt.Axes: # type: ignore
     """Create a PCA scatter plot for arbitrary named groups."""
 
@@ -125,6 +136,9 @@ def plot_pca_scatter_groups(
         annotate_points=annotate_cells,
         figsize=figsize,
         ax=ax,
+        x_label=x_label,
+        y_label=y_label,
+        annotation_fontsize=annotation_fontsize
     )
 
 def plot_pca_scatter_two_groups(
@@ -139,6 +153,9 @@ def plot_pca_scatter_two_groups(
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8
 ) -> plt.Axes: # type: ignore
     """Warpper for backwards compatibility"""
     group_name_sets = {
@@ -155,4 +172,7 @@ def plot_pca_scatter_two_groups(
         annotate_cells=annotate_cells,
         figsize=figsize,
         ax=ax,
+        x_label=x_label,
+        y_label=y_label,
+        annotation_fontsize=annotation_fontsize
     )
