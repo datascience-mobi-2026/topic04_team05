@@ -19,7 +19,7 @@ With the exception of plasmacytoid dendric cells (DC.pDC.Sp), multipotent progen
 
 Hierarchical clustering allows for a more fine-grained clustering approach and visualization of the multidimensional PC-space. After extensive comparison of linkage methods, distance metrics and number of clusters via silhouette-score analysis and qualitative comparison with k-Means clustering, correlation distance with average linkage was chosen to generate the shown clusters. It should be noted, that clustering remained fairly similar across different metrics and linkage methods, especially with low cluster numbers. 
 <p align="center">
-  <img src="data/figures/1.3_PCA_Scatterplot_k-Means.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
+  <img src="data/figures/1.3_Heatmap_with_cell_clusters.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
 </p>
 
 Remarkably, most of the clusters correspond to meaningful biologically distinct groups of cells. With the exception of pericytes (IAP.SLN) all differentiated myeloid cells are sorted into three subclusters, corresponding to dendritic cells (DCs), granulocytes (GNs), and macrophages (MFs) and monocytes (Mos). 
