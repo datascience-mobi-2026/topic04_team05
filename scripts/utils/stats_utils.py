@@ -93,6 +93,9 @@ def generate_hierarchical_cluster_labels(
             dist = pdist(df.to_numpy(), metric=metric)
 
             for method in linkage_methods:
+                # definited to only make sense this way
+                if method == "ward" and metric != "euclidean":
+                    continue
                 pbar.set_postfix(metric=metric, linkage=method)
 
                 Z = linkage(dist, method=method)

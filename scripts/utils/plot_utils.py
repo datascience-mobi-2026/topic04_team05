@@ -5,6 +5,7 @@ import pandas as pd
 from sklearn.decomposition import PCA
 from typing import Iterable
 from collections.abc import Iterable, Mapping
+from adjustText import adjust_text
 
 def assign_groups_from_name_sets(
     index: pd.Index,
@@ -32,6 +33,8 @@ def assign_groups_from_name_sets(
 
     return pd.Series(categories, index=index, name="category")
 
+from adjustText import adjust_text
+
 def plot_2d_scatter_by_category(
     coordinates_df: pd.DataFrame,
     x_col: str | int,
@@ -42,6 +45,9 @@ def plot_2d_scatter_by_category(
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
     show_other_in_legend: bool = False,
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8,
 ) -> plt.Axes: # pyright: ignore[reportPrivateImportUsage]
     """Plot 2D coordinates colored by arbitrary categories."""
 
@@ -51,7 +57,6 @@ def plot_2d_scatter_by_category(
     if coordinates_df.empty:
         raise ValueError("coordinates_df must not be empty.")
 
-
     df = coordinates_df.copy()
     df["category"] = categories
 
@@ -59,6 +64,8 @@ def plot_2d_scatter_by_category(
         _, ax = plt.subplots(figsize=figsize)
 
     unique_categories = list(pd.unique(df["category"]))
+
+    texts = []
 
     for category in unique_categories:
         subset = df[df["category"] == category]
@@ -78,17 +85,36 @@ def plot_2d_scatter_by_category(
 
         if annotate_points:
             for cell_name, row in subset.iterrows():
-                ax.text(
-                    row[x_col],
-                    row[y_col],
-                    str(cell_name),
-                    fontsize=8,
-                    ha="left",
-                    va="bottom",
+                texts.append(
+                    ax.text(
+                        row[x_col],
+                        row[y_col],
+                        str(cell_name),
+                        fontsize=annotation_fontsize,
+                        ha="left",
+                        va="bottom",
+                    )
                 )
 
-    ax.set_xlabel(str(x_col))
-    ax.set_ylabel(str(y_col))
+    if annotate_points:
+        adjust_text(
+        texts,
+        ax=ax,
+        force_text=(0.03, 0.03),
+        force_static=(0.03, 0.03),
+        force_pull=(0.5, 0.5),
+        pull_threshold=5,
+        expand=(1.0, 1.0),
+    )
+
+
+    if x_label is None:
+        x_label = str(x_col)
+    if y_label is None:
+        y_label = str(y_col)
+
+    ax.set_xlabel(x_label)
+    ax.set_ylabel(y_label)
     ax.set_title(title or f"{x_col} vs. {y_col}")
     ax.legend(title="Category")
     ax.grid(True, linestyle=":", alpha=0.5)
@@ -104,11 +130,11 @@ def plot_pca_scatter_groups(
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8
 ) -> plt.Axes: # type: ignore
     """Create a PCA scatter plot for arbitrary named groups."""
-
-    if pc_x < 1 or pc_y < 1:
-        raise ValueError("pc_x and pc_y must be positive 1-based integers.")
 
     categories = assign_groups_from_name_sets(
         index=pca_df.index,
@@ -125,6 +151,9 @@ def plot_pca_scatter_groups(
         annotate_points=annotate_cells,
         figsize=figsize,
         ax=ax,
+        x_label=x_label,
+        y_label=y_label,
+        annotation_fontsize=annotation_fontsize
     )
 
 def plot_pca_scatter_two_groups(
@@ -139,6 +168,9 @@ def plot_pca_scatter_two_groups(
     annotate_cells: bool = False,
     figsize: tuple[int, int] = (8, 6),
     ax: plt.Axes | None = None, # type: ignore
+    x_label: str | None = None,
+    y_label: str | None = None,
+    annotation_fontsize: int = 8
 ) -> plt.Axes: # type: ignore
     """Warpper for backwards compatibility"""
     group_name_sets = {
@@ -155,4 +187,7 @@ def plot_pca_scatter_two_groups(
         annotate_cells=annotate_cells,
         figsize=figsize,
         ax=ax,
+        x_label=x_label,
+        y_label=y_label,
+        annotation_fontsize=annotation_fontsize
     )
