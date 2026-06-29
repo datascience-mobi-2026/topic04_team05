@@ -1,8 +1,12 @@
 # topic04_team05
 ## Introduction
 ## Quality Control
-For our Quality controll analysis, we first tried to answer the question if our chromatin signal as a whole is experimentially biased. For that we looked wheather the mean or standartdeviation (Std) does depend on the sequencing depth
-- applied newest version of ATAC-seq Blacklist
+To initiate the quality control analysis, we applied the latest mm10 blacklist to the dataset, filtering out all overlapping ATAC peaks. Using this refined dataset, we assessed whether the chromatin signal as a whole exhibited any experimental bias. Specifically, we investigated whether the mean or standard deviation (SD) depended on sequencing depth. Our findings revealed a significant negative correlation between the standard deviation and sequencing depth ($r = -0.53$).
+<p align="center">
+  <img src="data/figures/1.1_Standard_deviation_OCR_vs_Sequencing_depth.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes before tresholding" width="700">
+</p>
+Consequently, we will account for this dependency in our downstream analysis, particularly within the correlation (2.3) and regression (2.4) frameworks.
+
 - chose to conform to p-value treshold
 - limited analysis to cell-types present in ATAC and RNA seq files
 - limited analysis to genes in both data set
