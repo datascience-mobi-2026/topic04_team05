@@ -94,8 +94,36 @@ Finally, we assessed the quality of our OCR selection by testing whether the sel
 Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages & Monocytes actually yield useful results later
 
 ## Constistency between Modalitites
+
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
 ## CRE–Gene Association via Regression
 ### Upper estimate using Ordinary Linear Regression
+## Transcription Factor Activity
+We performed an analysis of transcription factor (TF) binding motifs in open chromatin regions (OCRs).
+TF analysis provides insight into which transcription factors are likely controlling the genes and cell states observed in the data.
+### Connecting ATAC-seq peaks and the TF-Matrix
+We connected the TF motif data with the ATAC‑seq dataset by matching both DataFrames through their shared peak identifiers. The TF motif file contained motif hits indexed by simple integer peak IDs, while the ATAC‑seq table used full peak names such as "ImmGenATAC1219.peak_123". To make both formats compatible, we first converted the integer peak IDs from the motif file into the ATAC naming scheme by prefixing them with "ImmGenATAC1219.peak_".
+
+We then set the ATAC‑seq peak ID column as the index and performed an inner merge between the motif table and the ATAC‑seq table. This merge produced a combined dataset in which each TF motif hit was directly linked to the corresponding ATAC‑seq peak and its associated metadata.
+
+This merged table served as the basis for all subsequent steps.
+
+### Connecting RNA-seq Data with the TF-Matrix
+Since these two dont have a common column, we use the merged ATAC-TF DataFrame. We  loaded the RNA‑seq dataset and then the ImmGen-ATAC‑seq gene‑association file, which links each peak to one or more nearby genes. Since a single peak can be associated with multiple genes, we split the gene lists into individual entries and used explode() to create one row per peakID–gene_name pair. This resulted in a clean peak‑to‑gene mapping table (df_cre_gene_assoc).
+
+
+With the peak‑to‑gene associations prepared, we merged them with the TF motif table. The motif table contained motif hits per peak, and by joining it with the exploded peak‑to‑gene mapping, each motif hit became directly linked to the genes associated with that peak. We then grouped this merged dataset by gene_name and motif_name to compute motif counts and summary statistics (maximum and mean motif scores). This produced a compact table describing TF motif activity per gene.
+
+Finally, we merged this aggregated TF–gene table with the cleaned RNA‑seq expression matrix. The result combines gene expression values with TF motif information, enabling downstream analyses that relate transcription factor binding patterns to gene expression profiles
+
+
+<p align="center">
+  <img src=">
+</p>
+Ich glaube hier wäre ein Bild praktisch, leider hab ich keine Plots
+
+### Interpretation of the merged DataFrames
+Using previously determined cell-lineage specific OCRs and genes, we were able to filter for all binding motifs of our interest. We then determined TF-binding motives that (hier ist mir aufgefallen, dass ich nirgends geschaut hab, ob unsere Motifs in andere Zelltypen signifikant weniger auftauchen) are important to myleoid cell diffentiation by combining the number of times a specific binding motif was found connected to a (hier ist mir aufgefallen, dass man die Listen für maximale biologische Aussagekraft einfach kombinieren sollte) myleoid associated OCR or gene and the average binding strength (das wäre in der tat sehr sinnvoll das zu tun).
+
 <!--  -->
