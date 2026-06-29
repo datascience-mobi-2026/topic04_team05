@@ -1,5 +1,7 @@
 # topic04_team05
+## Introduction
 ## Quality Control
+For our Quality controll analysis, we first tried to answer the question if our chromatin signal as a whole is experimentially biased. For that we looked wheather the mean or standartdeviation (Std) does depend on the sequencing depth
 ## Signal Variability across CREs
 ## Cell Type Clustering
 Driven by the assumption that OCR accessibility should be similar across closely related cell-types, we performed clustering of our cell types based on their specific ATAC-seq readouts. 
