@@ -2,6 +2,12 @@
 ## Introduction
 ## Quality Control
 For our Quality controll analysis, we first tried to answer the question if our chromatin signal as a whole is experimentially biased. For that we looked wheather the mean or standartdeviation (Std) does depend on the sequencing depth
+- applied newest version of ATAC-seq Blacklist
+- chose to conform to p-value treshold
+- limited analysis to cell-types present in ATAC and RNA seq files
+- limited analysis to genes in both data set
+-> prolly some typos in RNA-seq data, e.g. the "a" gene within the z-section
+
 ## Signal Variability across CREs
 ## Cell Type Clustering
 Driven by the assumption that OCR accessibility should be similar across closely related cell-types, we performed clustering of our cell types based on their specific ATAC-seq readouts. 
@@ -15,7 +21,7 @@ As a form of dimensionality reduction we utilized principle component analysis (
 
 K-means clustering is already able to construct clusters, distinguishing myeloid cells, stem and progenitor cells, B-cells, and T-cells with fairly high accuracy. 
 <p align="center">
-  <img src="data/figures/1.3_PCA_Scatterplot_k-means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
+  <img src="data/figures/1.3_PCA_Scatterplot_k-Means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
 </p>
 With the exception of plasmacytoid dendric cells (DC.pDC.Sp), multipotent progenitors of the myeloid line (MPP3.48+.BM) and short-term hematopoietic stem cells (STHSC.150-.BM) all cells we initially included in our category of "Myeloid Cells" are part of a single cluster with no other cells present. 
 
