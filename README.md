@@ -112,7 +112,6 @@ This merged table served as the basis for all subsequent steps.
 ### Connecting RNA-seq Data with the TF-Matrix
 Since these two dont have a common column, we use the merged ATAC-TF DataFrame. We  loaded the RNA‑seq dataset and then the ImmGen-ATAC‑seq gene‑association file, which links each peak to one or more nearby genes. Since a single peak can be associated with multiple genes, we split the gene lists into individual entries and used explode() to create one row per peakID–gene_name pair. This resulted in a clean peak‑to‑gene mapping table (df_cre_gene_assoc).
 
-
 With the peak‑to‑gene associations prepared, we merged them with the TF motif table. The motif table contained motif hits per peak, and by joining it with the exploded peak‑to‑gene mapping, each motif hit became directly linked to the genes associated with that peak. We then grouped this merged dataset by gene_name and motif_name to compute motif counts and summary statistics (maximum and mean motif scores). This produced a compact table describing TF motif activity per gene.
 
 Finally, we merged this aggregated TF–gene table with the cleaned RNA‑seq expression matrix. The result combines gene expression values with TF motif information, enabling downstream analyses that relate transcription factor binding patterns to gene expression profiles
