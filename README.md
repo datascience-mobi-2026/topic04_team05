@@ -45,7 +45,7 @@ The further the Open Chromatin Regions (OCRs) are located from the nearest gene,
 * **Significance ($p$-value):** < 0.001
 
 <p align="center">
-  <img src="data/figures/Gini_Distance_Hex_Bin.png" alt="Gini Coefficient vs Distance" width="700">
+  <img src="data/figures/OCR_Gene_distances_different_genomic_regions_boxplots.png" alt="Gini Coefficient vs Distance" width="700">
 </p>
 
 ---
@@ -60,7 +60,34 @@ Conversely, we observed a continuous inverse relationship regarding chromatin ac
 </p>
 
 
-###
+### Signal Variability between different genomic regions
+In the next part of the analyis we tried to answer the question if OCRs that lie in different genomic regions (introns, exons or intergenic) have a different ATAC-signal shape. After the first analysis we observed a very destinct pattern of exonic OCRs compared to the rest especially in terms of Variability. 
+
+<p align="center">
+  <img src="data/figures/Gini_genomic_regions_uncorrected.png" alt="Mean Accessibility vs Distance" width="700">
+</p>
+
+but also in terms of their mean accessability: 
+
+<p align="center">
+  <img src="data/figures/mean_accesability_Boxplots_genomic_regions_uncorrected.png" alt="Gini Coefficient: Promoters vs Enhancers" width="700">
+</p>
+
+But after further investigate we noticed that the distances between the OCRs in the three subgroups to their nearest genes varied by a huge mark:
+
+<p align="center">
+  <img src="data/figures/Gini_Distance_Hex_Bin.png" alt="Gini Coefficient vs Distance" width="700">
+</p>
+
+Because we observed in the previous task that the difference to their nearest genes influence the signal pattern of the OCRs by a huge amount, we had to correct for this bias in order to get a clearer picture about the influence of the genomic regions. Therefore we applied a function that matched to every exonic OCR a intronic and intergenic OCR that has a very similar distance to their nearest gene. After appling this function we found no signiciant difference between the three subgroups:
+
+<p align="center">
+  <img src="data/figures/gini_coefficients_genomic_regions_corrected.png" alt="Gini Coefficient vs Distance" width="700">
+</p>
+
+<p align="center">
+  <img src="data/figures/mean_accessability_genomic_regions_corrected.png" alt="Gini Coefficient vs Distance" width="700">
+</p>
 
 
 
