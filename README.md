@@ -1,29 +1,68 @@
 # topic04_team05
 ## Introduction
 ## Quality Control
-To initiate the quality control analysis, we applied the latest mm10 blacklist to the dataset, filtering out all overlapping ATAC peaks. Using this refined dataset, we assessed whether the chromatin signal as a whole exhibited any experimental bias. Specifically, we investigated whether the mean or standard deviation (SD) depended on sequencing depth. 
+To initiate the quality control (QC) analysis, we applied the latest mm10 blacklist to the dataset, filtering out all overlapping ATAC-seq peaks. Using this refined dataset, we evaluated the global chromatin signal for potential experimental bias. Specifically, we investigated whether the mean or standard deviation (SD) of the signal depended on sequencing depth.
 
-"Hier evtl. noch Teil über STD vs. Sequenziertiefe"
+The QC assessment demonstrated that the mean chromatin signal remains independent of sequencing depth. However, the standard deviation exhibited a significant negative correlation ($r = -0.529$). This effect is expected, as deeper sequencing typically reduces data variability. Because the mean signal was unaffected by sequencing depth, no further correction for this effect was applied.
 
 Next, we assessed whether any cell types needed to be filtered out by checking if their quality parameters fell within standard literature thresholds. Since all cell types passed these benchmarks, no exclusions were necessary.
 
 For the following downstream tasks, we retained only those cells shared between the ATAC-seq and RNA-seq datasets. Similarly, any genes lacking a direct match between both modalities were removed.
 
-To reduce noise during cell type clustering (1.3) and CRE classification (1.4), less significant peaks (p-value $< 1.5$) were removed. This filtering aligns precisely with the exclusions indicated in the "included in further analysis" column.
+To reduce noise during cell type clustering (1.3) and CRE classification (1.4), less significant peaks ($p \ge 1.5$) were removed. This filtering aligns precisely with the exclusions indicated in the "included in further analysis" column.
+
+---
 
 ## Signal Variability across CREs
 
-One of the key finding in the original Yoshida et al. paper was the clear dichotomy in accessability between Promotors and Enhancers. We could also replicate these findings by showing that Promotors are generally more accessable compared to enhancers.
+One of the key findings in the original Yoshida et al. paper was the clear dichotomy in accessibility between promoters and enhancers. We successfully replicated these findings, demonstrating that promoters are generally more accessible compared to enhancers.
 
 <p align="center">
-  <img src="data/figures/Mean_Accessability_Promotors_vs_Enhancers.png" alt="Mean_Plot" width="700">
+  <img src="data/figures/Mean_Accessability_Promotors_vs_Enhancers.png" alt="Mean Accessibility: Promoters vs Enhancers" width="700">
 </p>
 
-To analyze the differences in variability, we employed the Gini coefficient, mirroring the methodology of Yoshida et al. The Gini coefficient is highly robust and particularly advantageous for data that is highly skewed and sparse. Furthermore, its scale independence makes it an ideal metric for assessing variability in ATAC-seq data, which is why we applied it here and throughout our subsequent downstream analysis. Comparing the two regulatory elements, we successfully replicated the finding that enhancers display substantially higher variability in accessibility across cell types than promoters.
+---
+
+To analyze the differences in variability, we employed the Gini coefficient, mirroring the methodology of Yoshida et al. The Gini coefficient is highly robust and particularly advantageous for data that is highly skewed and sparse. Furthermore, its scale independence makes it an ideal metric for assessing variability in ATAC-seq data, which is why we applied it here and throughout our subsequent downstream analysis. 
+
+Comparing the two regulatory elements, we successfully replicated the finding that enhancers display substantially higher variability in accessibility across cell types than promoters.
 
 <p align="center">
-  <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Mean_Plot" width="700">
+  <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Gini Coefficient: Promoters vs Enhancers" width="700">
 </p>
+
+### 3. Continuous Relationship with Gene Distance
+
+We also observed a continuous relationship between the distance to the nearest gene and both the standard deviation (SD) and mean of the ATAC-seq signal. 
+
+While the previous sections focused on the categorical dichotomy between promoters and enhancers, we next investigated whether these signal dynamics follow a continuous relationship relative to the exact genomic distance to the nearest gene. 
+
+Our analysis reveals a continuous correlation between gene distance and both the variability (SD) and mean of the ATAC-seq signal:
+
+#### A. Variability (Gini Coefficient) vs. Distance
+The further the Open Chromatin Regions (OCRs) are located from the nearest gene, the higher their continuous variability (measured via the Gini coefficient) becomes.
+* **Correlation coefficient:** 0.242
+* **Significance ($p$-value):** < 0.001
+
+<p align="center">
+  <img src="data/figures/Gini_Distance_Hex_Bin.png" alt="Gini Coefficient vs Distance" width="700">
+</p>
+
+---
+
+#### B. Mean Accessibility vs. Distance
+Conversely, we observed a continuous inverse relationship regarding chromatin accessibility: the greater the distance between the OCRs and the nearest gene, the lower their mean accessibility.
+* **Correlation coefficient:** -0.287
+* **Significance ($p$-value):** < 0.001
+
+<p align="center">
+  <img src="data/figures/Mean_Distance_Scatterplot.png" alt="Mean Accessibility vs Distance" width="700">
+</p>
+
+
+###
+
+
 
 ## Cell Type Clustering
 Driven by the assumption that OCR accessibility should be similar across closely related cell-types, we performed clustering of our cell types based on their specific ATAC-seq readouts. 
