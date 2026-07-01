@@ -61,32 +61,40 @@ Conversely, we observed a continuous inverse relationship regarding chromatin ac
 
 
 ### Signal Variability between different genomic regions
-In the next part of the analyis we tried to answer the question if OCRs that lie in different genomic regions (introns, exons or intergenic) have a different ATAC-signal shape. After the first analysis we observed a very destinct pattern of exonic OCRs compared to the rest especially in terms of Variability. 
+### Influence of Genomic Regions on ATAC-Seq Signal Profiles
+
+In this phase of the analysis, we investigated whether Open Chromatin Regions (OCRs) localized within distinct genomic features (introns, exons, or intergenic regions) exhibit systematic differences in their ATAC-signal morphology. 
+
+Our initial exploratory analysis revealed a distinct pattern for exonic OCRs compared to intronic and intergenic regions, particularly regarding their **variability**:
 
 <p align="center">
-  <img src="data/figures/Gini_genomic_regions_uncorrected.png" alt="Mean Accessibility vs Distance" width="700">
+  <img src="data/figures/Gini_genomic_regions_uncorrected.png" alt="Variability across genomic regions" width="700">
 </p>
 
-but also in terms of their mean accessability: 
+A similar divergence was observed for their **mean accessibility**: 
 
 <p align="center">
-  <img src="data/figures/mean_accesability_Boxplots_genomic_regions_uncorrected.png" alt="Gini Coefficient: Promoters vs Enhancers" width="700">
+  <img src="data/figures/mean_accesability_Boxplots_genomic_regions_uncorrected.png" alt="Mean accessibility across genomic regions" width="700">
 </p>
 
-But after further investigate we noticed that the distances between the OCRs in the three subgroups to their nearest genes varied by a huge mark:
+#### Controlling for Confounding Factors
+
+Upon closer inspection, we identified a substantial confounding variable: the distance from OCRs to their nearest  gene body varied drastically between the three subgroups:
 
 <p align="center">
-  <img src="data/figures/Gini_Distance_Hex_Bin.png" alt="Gini Coefficient vs Distance" width="700">
+  <img src="data/figures/OCR_Gene_distances_different_genomic_regions_boxplots.png" alt="OCR distance distribution to nearest genes" width="700">
 </p>
 
-Because we observed in the previous task that the difference to their nearest genes influence the signal pattern of the OCRs by a huge amount, we had to correct for this bias in order to get a clearer picture about the influence of the genomic regions. Therefore we applied a function that matched to every exonic OCR a intronic and intergenic OCR that has a very similar distance to their nearest gene. After appling this function we found no signiciant difference between the three subgroups:
+Given our previous finding that genomic distance heavily modulates the ATAC-seq signal profile, this baseline discrepancy introduced a significant bias. To isolate the true effect of the genomic regions, we implemented a distance-matching algorithm. For each exonic OCR, we selected an intronic and an intergenic counterpart with an equivalent distance to the nearest gene. 
+
+Following this correction, the previously observed differences between the three subgroups were no longer statistically significant:
 
 <p align="center">
-  <img src="data/figures/gini_coefficients_genomic_regions_corrected.png" alt="Gini Coefficient vs Distance" width="700">
+  <img src="data/figures/gini_coefficients_genomic_regions_corrected.png" alt="Corrected variability" width="700">
 </p>
 
 <p align="center">
-  <img src="data/figures/mean_accessability_genomic_regions_corrected.png" alt="Gini Coefficient vs Distance" width="700">
+  <img src="data/figures/mean_accessability_genomic_regions_corrected.png" alt="Corrected mean accessibility" width="700">
 </p>
 
 
@@ -163,6 +171,9 @@ Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages &
 
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
+
+
+
 ## CRE–Gene Association via Regression
 ### Upper estimate using Ordinary Linear Regression
 ## Transcription Factor Activity
