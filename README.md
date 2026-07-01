@@ -1,6 +1,30 @@
 # topic04_team05
+## Introduction
 ## Quality Control
+To initiate the quality control analysis, we applied the latest mm10 blacklist to the dataset, filtering out all overlapping ATAC peaks. Using this refined dataset, we assessed whether the chromatin signal as a whole exhibited any experimental bias. Specifically, we investigated whether the mean or standard deviation (SD) depended on sequencing depth. 
+
+"Hier evtl. noch Teil über STD vs. Sequenziertiefe"
+
+Next, we assessed whether any cell types needed to be filtered out by checking if their quality parameters fell within standard literature thresholds. Since all cell types passed these benchmarks, no exclusions were necessary.
+
+For the following downstream tasks, we retained only those cells shared between the ATAC-seq and RNA-seq datasets. Similarly, any genes lacking a direct match between both modalities were removed.
+
+To reduce noise during cell type clustering (1.3) and CRE classification (1.4), less significant peaks (p-value $< 1.5$) were removed. This filtering aligns precisely with the exclusions indicated in the "included in further analysis" column.
+
 ## Signal Variability across CREs
+
+One of the key finding in the original Yoshida et al. paper was the clear dichotomy in accessability between Promotors and Enhancers. We could also replicate these findings by showing that Promotors are generally more accessable compared to enhancers.
+
+<p align="center">
+  <img src="data/figures/Mean_Accessability_Promotors_vs_Enhancers.png" alt="Mean_Plot" width="700">
+</p>
+
+To analyze the differences in variability, we employed the Gini coefficient, mirroring the methodology of Yoshida et al. The Gini coefficient is highly robust and particularly advantageous for data that is highly skewed and sparse. Furthermore, its scale independence makes it an ideal metric for assessing variability in ATAC-seq data, which is why we applied it here and throughout our subsequent downstream analysis. Comparing the two regulatory elements, we successfully replicated the finding that enhancers display substantially higher variability in accessibility across cell types than promoters.
+
+<p align="center">
+  <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Mean_Plot" width="700">
+</p>
+
 ## Cell Type Clustering
 Driven by the assumption that OCR accessibility should be similar across closely related cell-types, we performed clustering of our cell types based on their specific ATAC-seq readouts. 
 As a form of dimensionality reduction we utilized principle component analysis (PCA). Qualitative visual inspection showed that preselection of only the 90% quantile of OCR variance yieled clusters more congruent with cellular lineage families.
@@ -13,13 +37,13 @@ As a form of dimensionality reduction we utilized principle component analysis (
 
 K-means clustering is already able to construct clusters, distinguishing myeloid cells, stem and progenitor cells, B-cells, and T-cells with fairly high accuracy. 
 <p align="center">
-  <img src="data/figures/1.3_PCA_Scatterplot_k-means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
+  <img src="data/figures/1.3_PCA_Scatterplot_k-Means.png" alt="Scatterplot of Cell Types clustered along PC1- and PC2-axes after thresholding with k-means clustering shown. Separate figures for all cells and only myeloid cells" width="700">
 </p>
 With the exception of plasmacytoid dendric cells (DC.pDC.Sp), multipotent progenitors of the myeloid line (MPP3.48+.BM) and short-term hematopoietic stem cells (STHSC.150-.BM) all cells we initially included in our category of "Myeloid Cells" are part of a single cluster with no other cells present. 
 
 Hierarchical clustering provides a more fine-grained approach for grouping cell types and visualizing structure in the multidimensional PC space. After comparing different linkage methods, distance metrics, and numbers of clusters using silhouette-score analysis and qualitative comparison with k-means clustering, we selected correlation distance with average linkage for the final clustering. This parameter combination achieved the highest average silhouette score and also matches the strategy used by Yoshida et al. for their analysis of the myeloid lineage. Overall, clustering results were fairly robust across different metrics and linkage methods, especially for low numbers of clusters.
 <p align="center">
-  <img src="data/figures/1.3_Heatmap_with_cell_clusters.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
+  <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
 </p>
 
 Remarkably, most of the clusters correspond to meaningful biologically distinct groups of cells. With the exception of pericytes (IAP.SLN) all differentiated myeloid cells are sorted into three subclusters, corresponding to dendritic cells (DCs), granulocytes (GNs), and macrophages (MFs) and monocytes (Mos). Additionally, we categorized plasmacytoid DCs as an individual cluster, because of separate position within k-means Clustering and their categorization as a single cell cluster in many other clustering configurations.
@@ -70,8 +94,35 @@ Finally, we assessed the quality of our OCR selection by testing whether the sel
 Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages & Monocytes actually yield useful results later
 
 ## Constistency between Modalitites
+
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
 ## CRE–Gene Association via Regression
 ### Upper estimate using Ordinary Linear Regression
+## Transcription Factor Activity
+We performed an analysis of transcription factor (TF) binding motifs in open chromatin regions (OCRs).
+TF analysis provides insight into which transcription factors are likely controlling the genes and cell states observed in the data.
+### Connecting ATAC-seq peaks and the TF-Matrix
+We connected the TF motif data with the ATAC‑seq dataset by matching both DataFrames through their shared peak identifiers. The TF motif file contained motif hits indexed by simple integer peak IDs, while the ATAC‑seq table used full peak names such as "ImmGenATAC1219.peak_123". To make both formats compatible, we first converted the integer peak IDs from the motif file into the ATAC naming scheme by prefixing them with "ImmGenATAC1219.peak_".
+
+We then set the ATAC‑seq peak ID column as the index and performed an inner merge between the motif table and the ATAC‑seq table. This merge produced a combined dataset in which each TF motif hit was directly linked to the corresponding ATAC‑seq peak and its associated metadata.
+
+This merged table served as the basis for all subsequent steps.
+
+### Connecting RNA-seq Data with the TF-Matrix
+Since these two dont have a common column, we use the merged ATAC-TF DataFrame. We  loaded the RNA‑seq dataset and then the ImmGen-ATAC‑seq gene‑association file, which links each peak to one or more nearby genes. Since a single peak can be associated with multiple genes, we split the gene lists into individual entries and used explode() to create one row per peakID–gene_name pair. This resulted in a clean peak‑to‑gene mapping table (df_cre_gene_assoc).
+
+With the peak‑to‑gene associations prepared, we merged them with the TF motif table. The motif table contained motif hits per peak, and by joining it with the exploded peak‑to‑gene mapping, each motif hit became directly linked to the genes associated with that peak. We then grouped this merged dataset by gene_name and motif_name to compute motif counts and summary statistics (maximum and mean motif scores). This produced a compact table describing TF motif activity per gene.
+
+Finally, we merged this aggregated TF–gene table with the cleaned RNA‑seq expression matrix. The result combines gene expression values with TF motif information, enabling downstream analyses that relate transcription factor binding patterns to gene expression profiles
+
+
+<p align="center">
+  <img src=">
+</p>
+Ich glaube hier wäre ein Bild praktisch, leider hab ich keine Plots
+
+### Interpretation of the merged DataFrames
+Using previously determined cell-lineage specific OCRs and genes, we were able to filter for all binding motifs of our interest. We then determined TF-binding motives that (hier ist mir aufgefallen, dass ich nirgends geschaut hab, ob unsere Motifs in andere Zelltypen signifikant weniger auftauchen) are important to myleoid cell diffentiation by combining the number of times a specific binding motif was found connected to a (hier ist mir aufgefallen, dass man die Listen für maximale biologische Aussagekraft einfach kombinieren sollte) myleoid associated OCR or gene and the average binding strength (das wäre in der tat sehr sinnvoll das zu tun).
+
 <!--  -->
