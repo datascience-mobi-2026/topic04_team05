@@ -117,7 +117,7 @@ With the exception of plasmacytoid dendric cells (DC.pDC.Sp), multipotent progen
 
 Hierarchical clustering provides a more fine-grained approach for grouping cell types and visualizing structure in the multidimensional PC space. After comparing different linkage methods, distance metrics, and numbers of clusters using silhouette-score analysis and qualitative comparison with k-means clustering, we selected correlation distance with average linkage for the final clustering. This parameter combination achieved the highest average silhouette score and also matches the strategy used by Yoshida et al. for their analysis of the myeloid lineage. Overall, clustering results were fairly robust across different metrics and linkage methods, especially for low numbers of clusters.
 <p align="center">
-  <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
+  <img src="data/figures/1.3_Heatmap_with_cell_clusters.png" alt="Heatmap of Cell Types clustered acording to PCs 1 through 15. Average linkage with correlation distance as its metric was chosen to generate 12 clusters." width="700">
 </p>
 
 Remarkably, most of the clusters correspond to meaningful biologically distinct groups of cells. With the exception of pericytes (IAP.SLN) all differentiated myeloid cells are sorted into three subclusters, corresponding to dendritic cells (DCs), granulocytes (GNs), and macrophages (MFs) and monocytes (Mos). Additionally, we categorized plasmacytoid DCs as an individual cluster, because of separate position within k-means Clustering and their categorization as a single cell cluster in many other clustering configurations.
@@ -176,6 +176,12 @@ Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages &
 
 ## CRE–Gene Association via Regression
 ### Upper estimate using Ordinary Linear Regression
+
+cool plot I wanna talk about
+<p align="center">
+  <img src="data/figures/example_plot_gene_axis.png" alt="Cool plot I wanna talk about" width="700">
+</p>
+
 ## Transcription Factor Activity
 We performed an analysis of transcription factor (TF) binding motifs in open chromatin regions (OCRs).
 TF analysis provides insight into which transcription factors are likely controlling the genes and cell states observed in the data.
