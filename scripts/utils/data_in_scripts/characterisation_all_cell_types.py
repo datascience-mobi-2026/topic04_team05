@@ -321,7 +321,7 @@ cell_lineage_groups_OCR_based_cell_clustering_cut_down = {
     "Plasmacytoid_DC": ['DC.pDC.Sp'], #not originally inside of the output but often observed with more PCs
     "Stromal_cells": ['FRC.SLN', 'BEC.SLN', 'LEC.SLN', 'Ep.MEChi.Th']}
 
-#gene based clustering of cell types with 
+# gene based clustering of cell types
 cell_lineage_groups_based_on_genes = {
     "stem_and_progenitor_cells": ['LTHSC.34-.BM',
         'LTHSC.34+.BM',
