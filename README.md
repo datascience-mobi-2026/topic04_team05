@@ -31,7 +31,7 @@ Comparing the two regulatory elements, we successfully replicated the finding th
   <img src="data/figures/Gini_Coefficient_Promotors_vs_Enhancers.png" alt="Gini Coefficient: Promoters vs Enhancers" width="700">
 </p>
 
-### 3. Continuous Relationship with Gene Distance
+### Continuous Relationship with Gene Distance
 
 We also observed a continuous relationship between the distance to the nearest gene and both the standard deviation (SD) and mean of the ATAC-seq signal. 
 
@@ -45,7 +45,7 @@ The further the Open Chromatin Regions (OCRs) are located from the nearest gene,
 * **Significance ($p$-value):** < 0.001
 
 <p align="center">
-  <img src="data/figures/OCR_Gene_distances_different_genomic_regions_boxplots.png" alt="Gini Coefficient vs Distance" width="700">
+  <img src="data/figures/Gini_Distance_Hex_Bin.png" alt="Gini Coefficient vs Distance" width="700">
 </p>
 
 ---
@@ -61,7 +61,6 @@ Conversely, we observed a continuous inverse relationship regarding chromatin ac
 
 
 ### Signal Variability between different genomic regions
-### Influence of Genomic Regions on ATAC-Seq Signal Profiles
 
 In this phase of the analysis, we investigated whether Open Chromatin Regions (OCRs) localized within distinct genomic features (introns, exons, or intergenic regions) exhibit systematic differences in their ATAC-signal morphology. 
 
@@ -172,6 +171,38 @@ Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages &
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
 
+In order to link ATACseq signals with our RNAseq signal we performed a correlation analysis where we calculated for every OCR-gene pair that we got from the "genes.within.100kb" column the spearman correlation. After that we calculated the FDR adjustet p-value for these correlation by appling the Benjamini-Hochberg-correction. For significant correlations we set the threshold to a corrected p-value of 0.05. 
+
+We used these significantly correlated OCRs-Gene Pairs to identify myeloid-lineage specific OCRs by selection only the signicicant OCRs which were correlated significantly to lineage specific genes which we got from 2.1. These OCRs were the foundation of the task in 3.0 where we identified lineage specific transcription-factor-binding motifs. 
+
+We also found an inverse correlation between the average correlation of a OCR-gene pair with the respective distance between them:
+
+* **Correlation coefficient:** -0.087
+* **Significance ($p$-value):** < 0.001
+
+<p align="center">
+  <img src="data/figures/absolute_correlation_distance_OCR_Gene_Pairs_Hexbin.png" alt="Absolute correlation vs. distance between OCR and gene Hexbin" width="700">
+</p>
+
+Interestingly we also found that about 1/4 of the significantly correlated OCRs correlate negatively with their respective gene. 
+
+We further investigate these negatively correlated OCRs by testing the hypothesis that the negative Pair in the Promotor region (<1kb) are caused by Histons which got moved away by chromatin-remodelling complexes. We expected to see a periodical patern in the correlation of the OCRs that in the 1kb intergenic region. This pattern coundn't be observed.
+
+<p align="center">
+  <img src="data/figures/Correlation_distance_1kb_Boxplots.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+</p>
+
+After that we investigated with how many OCRs a typical gene is correlated and reversibly. Here we found that a typical gene usually is significantly correlated to about 10 OCRs
+
+<p align="center">
+  <img src="data/figures/Typically_correlated_OCRs_per_gene_Histogram.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+</p>
+
+and a typical OCR usually is significantly correlated to about 1.4 genes: 
+
+<p align="center">
+  <img src="data/figures/Typically_correlated_genes_per_OCR_Histogram.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+</p>
 
 
 ## CRE–Gene Association via Regression
