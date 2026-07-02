@@ -171,37 +171,43 @@ Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages &
 ## Gene Expression Patterns
 ## CRE–Gene Association via Correlation
 
-In order to link ATACseq signals with our RNAseq signal we performed a correlation analysis where we calculated for every OCR-gene pair that we got from the "genes.within.100kb" column the spearman correlation. After that we calculated the FDR adjustet p-value for these correlation by appling the Benjamini-Hochberg-correction. For significant correlations we set the threshold to a corrected p-value of 0.05. 
+### Integration of ATAC-Seq and RNA-Seq Signals
 
-We used these significantly correlated OCRs-Gene Pairs to identify myeloid-lineage specific OCRs by selection only the signicicant OCRs which were correlated significantly to lineage specific genes which we got from 2.1. These OCRs were the foundation of the task in 3.0 where we identified lineage specific transcription-factor-binding motifs. 
+To functionally link chromatin accessibility with transcriptional output, we performed a Spearman correlation analysis across all OCR-gene pairs identified within a 100 kb window (derived from the `genes.within.100kb` annotation). $P$-values were adjusted for multiple testing using the Benjamini-Hochberg false discovery rate (FDR) correction, applying a significance threshold of $\text{FDR} < 0.05$.
 
-We also found an inverse correlation between the average correlation of a OCR-gene pair with the respective distance between them:
+These significantly correlated pairs served to identify myeloid-lineage-specific OCRs. Specifically, we filtered for significant OCRs associated with the lineage-specific marker genes established in Section 2.1. These regulatory regions subsequently formed the foundation for the transcription factor binding motif (TFBM) analysis detailed in Section 3.0.
 
-* **Correlation coefficient:** -0.087
-* **Significance ($p$-value):** < 0.001
+#### Spatial Analysis of OCR-Gene Correlations
+
+We observed a weak but highly significant inverse relationship between the correlation coefficient of an OCR-gene pair and the genomic distance separating them:
+
+* **Spearman's $\rho$:** -0.087
+* **Significance ($p$-value):** $< 0.001$
 
 <p align="center">
   <img src="data/figures/absolute_correlation_distance_OCR_Gene_Pairs_Hexbin.png" alt="Absolute correlation vs. distance between OCR and gene Hexbin" width="700">
 </p>
 
-Interestingly we also found that about 1/4 of the significantly correlated OCRs correlate negatively with their respective gene. 
+Interestingly, approximately 25% (one-quarter) of all significantly associated OCR-gene pairs exhibited a negative correlation. 
 
-We further investigate these negatively correlated OCRs by testing the hypothesis that the negative Pair in the Promotor region (<1kb) are caused by Histons which got moved away by chromatin-remodelling complexes. We expected to see a periodical patern in the correlation of the OCRs that in the 1kb intergenic region. This pattern coundn't be observed.
+To investigate these negatively correlated pairs further, we tested the hypothesis that negative correlations within proximal promoter regions ($<1\text{ kb}$ from the TSS) might be driven by nucleosome positioning or phased histones displaced by chromatin remodeling complexes. Under this hypothesis, we expected to observe a periodic pattern in correlation strength relative to the distance within the $1\text{ kb}$ window. However, no such periodicity was detected:
 
 <p align="center">
-  <img src="data/figures/Correlation_distance_1kb_Boxplots.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+  <img src="data/figures/Correlation_distance_1kb_Boxplots.png" alt="Correlation distribution within 1kb promoter regions" width="700">
 </p>
 
-After that we investigated with how many OCRs a typical gene is correlated and reversibly. Here we found that a typical gene usually is significantly correlated to about 10 OCRs
+#### Regulatory Complexity: Degree of Many-to-Many Interactions
+
+Finally, we quantified the regulatory complexity by assessing the number of significant connections per genomic feature. Our results indicate a many-to-many regulatory architecture: a typical gene significantly correlates with approximately 10 distinct OCRs:
 
 <p align="center">
-  <img src="data/figures/Typically_correlated_OCRs_per_gene_Histogram.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+  <img src="data/figures/Typically_correlated_OCRs_per_gene_Histogram.png" alt="Histogram of significantly correlated OCRs per gene" width="700">
 </p>
 
-and a typical OCR usually is significantly correlated to about 1.4 genes: 
+Conversely, a typical OCR significantly correlates with an average of 1.4 genes: 
 
 <p align="center">
-  <img src="data/figures/Typically_correlated_genes_per_OCR_Histogram.png" alt="Boxplots of the correlation between OCRs and Gene" width="700">
+  <img src="data/figures/Typically_correlated_genes_per_OCR_Histogram.png" alt="Histogram of significantly correlated genes per OCR" width="700">
 </p>
 
 
