@@ -322,7 +322,7 @@ cell_lineage_groups_OCR_based_cell_clustering_cut_down = {
     "Stromal_cells": ['FRC.SLN', 'BEC.SLN', 'LEC.SLN', 'Ep.MEChi.Th']}
 
 # gene based clustering of cell types
-cell_lineage_groups_based_on_genes = {
+cell_lineage_groups_based_on_genes_old = {
     "stem_and_progenitor_cells": ['LTHSC.34-.BM',
         'LTHSC.34+.BM',
         'STHSC.150-.BM',
@@ -397,3 +397,90 @@ cell_lineage_groups_based_on_genes = {
         'MF.Fem.PC'],
     "DCs_and_Pericytes": ['DC.4+.Sp', 'DC.8+.Sp', 'DC.pDC.Sp', 'IAP.SLN', 'Ep.MEChi.Th'],
     "Stromal_cells": ['FRC.SLN', 'BEC.SLN', 'LEC.SLN']}
+
+cell_lineage_groups_based_on_genes = {
+    "stem_and_progenitor_cells": [
+        'LTHSC.34-.BM',
+        'LTHSC.34+.BM',
+        'STHSC.150-.BM',
+        'MPP4.135+.BM',
+        'proB.CLP.BM',
+        'proB.FrA.BM',
+        'proB.FrBC.BM',
+        'preT.DN1.Th',
+        'preT.DN2a.Th',
+        'preT.DN2b.Th',
+        'preT.DN3.Th',
+        'T.DN4.Th',
+        'T.ISP.Th',
+        'T.4.Sp.aCD3+CD40.18hr',
+        'MPP3.48+.BM'],
+    "B_cells": [
+        'B.FrE.BM',
+        'B1b.PC',
+        'B.T1.Sp',
+        'B.T2.Sp',
+        'B.T3.Sp',
+        'B.Sp',
+        'B.Fem.Sp',
+        'B.MZ.Sp',
+        'B.Fo.Sp',
+        'B.mem.Sp',
+        'B.GC.CB.Sp',
+        'B.GC.CC.Sp'],
+    "plasma_cells": [
+        'B.PB.Sp', 'B.PC.Sp', 'B.PC.BM'],
+    "developing_T_cells": ['T.DP.Th',
+        'T.4.Th',
+        'T.8.Th',
+        'Tgd.g2+d17.24a+.Th',
+        'Tgd.g2+d1.24a+.Th',
+        'Tgd.g1.1+d1.24a+.Th'],
+    "mature_T_cells": [
+        'T.4.Nve.Sp',
+        'T.4.Nve.Fem.Sp',
+        'T.8.Nve.Sp',
+        'Treg.4.FP3+.Nrplo.Co',
+        'Treg.4.25hi.Sp',
+        'T8.TN.P14.Sp',
+        'T8.MP.LCMV.d7.Sp',
+        'T8.Tcm.LCMV.d180.Sp',
+        'T8.Tem.LCMV.d180.Sp',
+        'NKT.Sp',
+        'NKT.Sp.LPS.3hr',
+        'NKT.Sp.LPS.18hr',
+        'NKT.Sp.LPS.3d',
+        'Tgd.g2+d17.LN',
+        'Tgd.g2+d1.LN',
+        'Tgd.g1.1+d1.LN',
+        'Tgd.Sp'],
+    "natural_killer_cells": [
+        'T8.TE.LCMV.d7.Sp',
+        'NK.27+11b-.BM',
+        'NK.27+11b+.BM',
+        'NK.27-11b+.BM',
+        'NK.27+11b-.Sp',
+        'NK.27+11b+.Sp',
+        'NK.27-11b+.Sp'],
+    "innate_lymphoid_cells": [
+        'ILC2.SI',
+        'ILC3.NKp46-CCR6-.SI',
+        'ILC3.NKp46+.SI',
+        'ILC3.CCR6+.SI'],
+    "granulocytes": [
+        'GN.BM', 'GN.Sp', 'GN.Thio.PC'],
+    "monocytes_and_macrophages": [
+        'Mo.6C+II-.Bl',
+        'Mo.6C-II-.Bl',
+        'MF.pIC.Alv.Lu',
+        'MF.226+II+480lo.PC',
+        'MF.ICAM+480hi.PC',
+        'MF.RP.Sp',
+        'MF.Alv.Lu',
+        'MF.microglia.CNS',
+        'MF.PC',
+        'MF.Fem.PC'],
+    "dendritic_and_epithelial_cells": [
+        'DC.4+.Sp', 'DC.8+.Sp', 'DC.pDC.Sp', 'IAP.SLN', 'Ep.MEChi.Th'],
+    "stromal_cells": [
+        'FRC.SLN', 'BEC.SLN', 'LEC.SLN']}
