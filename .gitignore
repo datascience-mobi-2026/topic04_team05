@@ -4,4 +4,7 @@
 __pycache__/
 .vscode
 /data/raw/*
-/data/processed/*
+
+scripts/elastic_net_results_grouped_by_cells_globally_z_transformed 
+/data/processed
+scripts/elastic_net_coefficients_grouped_by_cells_globally_z_transformed
