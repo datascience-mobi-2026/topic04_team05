@@ -430,7 +430,7 @@ cell_lineage_groups_based_on_genes = {
         'B.GC.CC.Sp'],
     "plasma_cells": [
         'B.PB.Sp', 'B.PC.Sp', 'B.PC.BM'],
-    "developing_T_cells": ['T.DP.Th',
+    "early_T_cells": ['T.DP.Th',
         'T.4.Th',
         'T.8.Th',
         'Tgd.g2+d17.24a+.Th',
