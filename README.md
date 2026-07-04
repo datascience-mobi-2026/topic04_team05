@@ -1,5 +1,6 @@
 # topic04_team05
 ## Introduction
+
 ## Quality Control
 To initiate the quality control (QC) analysis, we applied the latest mm10 blacklist to the dataset, filtering out all overlapping ATAC-seq peaks. Using this refined dataset, we evaluated the global chromatin signal for potential experimental bias. Specifically, we investigated whether the mean or standard deviation (SD) of the signal depended on sequencing depth.
 
@@ -168,7 +169,56 @@ Only elaborate, if the specific rankings for DCs, Granulocytes and Macrophages &
 
 ## Constistency between Modalitites
 
+Cell types distinguish in morphology and function. The differences are a result of individual gene expression patterns in every cell. Thus, cells can be clustered in related groups by using the gene expression data. Later, the resulting cell lineage dendrogram can be compared with the cell clustering based on OCR accessibility.
+
+Data exploration revealed that only a fraction of the 17.535 differ significantly from 0 in their mean and variance value.Therefore, analysis was based on the 10% most variable genes in the RNA-seq dataframe. We used Principle Component Analysis to reduce the dimensions of the dataset, keeping the Principle Components that explain 95% of the variance across the cells.
+(PICTURE like in 1.3??)
+
+Firstly, k-means clustering was applied to separate the cells in distinct clusters. By calculating the silhouette-score per number of clusters, promising numbers of clusters were used to separate group 5 cells from other cells. Already k=2 fromed one cluster of all myeloid cells, except progenitor and dendritic cells, which were linked in a cluster with the other immune cells.
+
+<p align="center">
+  <img src="data/figures/2.1 group 5 cells vs rest with k=2.png" alt="Scatter plots of cells in PC1 and PC2 dimension; k=2." width="700">
+</p>
+
+Next, we performed hierarchical clustering to create a dendrogram that reveal the cell lineage relationships. By calculating the average silhouette score, different distance metrics and linkage methods were compared. The best results were achieved by using the distance metric correlation and the linkage method average.
+
+<p align="center">
+  <img src="data/figures/2.1 hierarchical clustering.png" alt="Hierarchical clustering cells based on gene expression" width="700">
+</p>
+
+When comparing the dendrogram of cell clustering based on OCR accessibility and gene expression, high similarity can be seen. Myeloid cells are separated into a macrophage and monocyte cluster, a granulocyte cluster, and a dendritic cell cluster. The progenitor cells do not cluster with the matured myloid cells.
+Compared to the lineage tree provided by Yoshida et al.  it is remarkable that the tissue-dependent macrophages cluster well in our approach, whereas they are excluded in the paper due to different behaviour. On the other hand, progenitor cells in the paper are linked closely to the matured myeloid cells. Otherwise, the lineage tree provided in the paper is mostly similar regarding the myloid cells. This supports our approach of the cell clustering.
+
+---
+
 ## Gene Expression Patterns
+
+Clustering genes based on the expression profile is not as straight forward as cell clustering. Because of the high amount of genes, we used the 10 percentile of genes with the highest gini coefficient to reduce the gene number and improve the significance of gene clustering. 
+
+Clustering genes based on the expression across the 86 immune cells as well as on the prinicple components explaining 95% of variance did not lead to valid clusters. Therefore, we used the cell groups determined by cell clustering based on gene expression to calculate the mean of gene expression across the 11 cell groups.
+
+Next, gene expression needed to be z-transformed across cell groups, so that the difference in expression levels did not disturb the analysis.
+
+We used k-means clustering and calculated the silhouette score to determine the best amount of clusters. For k=10 and k=11 we visualized the gene expression of cell groups in different clusters.
+
+<p align="center">
+  <img src="data/figures/2.2 gene expression across clusters.png" alt="Gene expression across clusters" width="700">
+</p>
+
+To biologically confirm the separation of genes in clusters, we performed gene ontology enrichment analysis to determine if the clusters show particular biological functions. With k=11, all clusters beside cluster 4 and 5 expressed significant enrichment in distinct biological functions. The enriched biological functions of each cluster can be linked to the cell groups that showed high gene expression in this clusters.
+
+<p align="center">
+  <img src="data/figures/2.2 GO enrichment across clusters.png" alt="GO enrichment across clusters" width="700">
+</p>
+
+The genes which were part of the clusters with high gene expression level across myeloid cells were stored for later analysis. Another approach to determine lineage-sepcific genes is to compare the difference in mean expression of myeloid genes compared to other genes after z-transformation. We further investigated the top 250 genes with the highest difference by gene ontology enrichment analysis. The resulting biological functions match myeloid specific gene sets. 
+
+<p align="center">
+  <img src="data/figures/2.2 GO enrichment of top 250 myeloid genes.png" alt="GO enrichment across clusters" width="700">
+</p>
+
+--- 
+
 ## CRE–Gene Association via Correlation
 
 ### Integration of ATAC-Seq and RNA-Seq Signals
