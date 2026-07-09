@@ -255,8 +255,6 @@ To investigate these negatively correlated pairs further, we tested the hypothes
   <img src="data/figures/Correlation_distance_1kb_Boxplots.png" alt="Correlation distribution within 1kb promoter regions" width="700">
 </p>
 
-#### Regulatory Complexity: Degree of Many-to-Many Interactions
-
 Finally, we quantified the regulatory complexity by assessing the number of significant connections per genomic feature. Our results indicate a many-to-many regulatory architecture: a typical gene significantly correlates with approximately 10 distinct OCRs:
 
 <p align="center">
