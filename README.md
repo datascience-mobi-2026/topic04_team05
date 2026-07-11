@@ -7,7 +7,7 @@ Bachelor Molecular Biotechnology - IPMB, Data Analysis Project - Summer Semester
 ## Table of Contents
 
 ## Introduction
-Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [1]. These identities are shaped by gene expression, which is controlled by upstream regulatory mechanisms. To investigate these mechanisms,ATAC-seq enables genome-wide profiling of open chromatin regions (OCRs) [2]. Using the mouse immune-cell regulatory atlas by Yoshida et al. [3], we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation.
+Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [1]. These identities are shaped by gene expression, which is controlled by upstream regulatory mechanisms. To investigate these mechanisms,ATAC-seq enables genome-wide profiling of open chromatin regions (OCRs) [2]. Using the mouse immune-cell regulatory atlas by Yoshida et al. [3], we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
 
 ## Methods
 
@@ -15,12 +15,26 @@ Although immune cells share the same genomic sequence within an organism, they d
 ## Results
 
 ### PC-based clustering captures consistent cell lineages
--> paragraph to OCR-based cell clustering
+Our goal of identifying OCRs and Genes important in myeloid differentiation hinges on a central hypothesis: That myeloid cells - or more broadly all immune cell types are close by to other related cells in OCR and gene expression space. To test this hypothesis we conducted unsupervised clustering of our cell types and later on labelled them to qualitatively compare the clusters to actual biological lineages and evaluate the plausibility of our central hypothesis. As a form of dimensionality reduction, we used principle component analysis (PCA) and only clustered according to OCRs/genes with the highest variance. Across k-Means Clustering with different starting seeds, UMAPs and hierarchical, agglomerative clustering with different distance metrics and linkage methods, the clusters remained remarkeably stable, with most cells initially assigned to us as "myeloid" clustering together. Also noteable, within both OCR accesibility analysis and gene expression analysis myeloid cells formed similar clusters, largely seperated from all other cell types.
+
+<p align="center>
+<img src="data/figures/both_cell_clustering_heatmaps.png" alt="Heatmaps for OCR and gene-expression based cell clustering">
+</p>
+
+<details>
+<summary><strong>Show entire heatmap</strong></summary>
+
+<p align="center">
+  <img src="data/figures/corr-average_OCR_heatmap.svg" alt="OCR-based cell clustering" width="48%">
+  <img src="data/figures/corr-average_gene_heatmap.svg" alt="Gene-expression based cell clustering" width="48%">
+</p>
+
+</details>
 
 The same pipepline was applied to cluster cells based on their gene expression profile.
 
 ### Variable enhancers dominate myeloid-specific OCRs over promoters
-# Analysis of OCRs Driving Myeloid Cell Differentiation
+#### Analysis of OCRs Driving Myeloid Cell Differentiation
 
 In this part of the analysis, we aimed to determine which type of OCRs drive the differentiation into myeloid cells. 
 
