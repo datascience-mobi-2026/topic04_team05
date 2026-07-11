@@ -30,7 +30,9 @@ We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to
 
 To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (following the approach by *Yoshida et al.* [3]). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
 
-![Signal Variability Histogram](data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png)
+<p align="center">
+  <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Cool plot I wanna talk about" width="700">
+</p>
 
 As shown in this density plot (which reads like a histogram), the average Gini coefficient is significantly higher in **Enhancer OCRs** compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and play a more critical role in cell-type-specific regulation compared to promoters.
 
@@ -40,7 +42,9 @@ To link this variability directly to lineage commitment, we performed a mean-bas
 
 Using these myeloid-specific genes, we identified the specific OCRs that correlate significantly with them via **Spearman rank correlation** within a genomic distance window of $< 100\text{ kb}$. These elements were classified as myeloid-specific OCRs.
 
-![Enhancer Enrichment Bar Plot](path/to/image_c6e413_right.jpg)
+<p align="center">
+  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Cool plot I wanna talk about" width="700">
+</p>
 
 As visualized in the bar graph, the vast majority of these myeloid-specific OCRs are distal enhancers:
 * **Distal Enhancers:** 98.5%
@@ -60,6 +64,7 @@ To ensure this finding was not an artifact of the fact that enhancers are genera
 Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
 
 ## Highlights
+
 
 ## References
 [1] Weiskopf et al. (2016). Myeloid Cell Origins, Differentiation, and Clinical Implications. Microbiology Spectrum, 4(5), 1-17.
