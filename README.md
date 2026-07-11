@@ -58,7 +58,9 @@ To ensure this finding was not an artifact of the fact that enhancers are genera
 ### Cell-type-derived gene clusters reflect lineage-specfic functions
 
 Previous results have confirmed that cell types can be clustered based on their gene expression. We therefore assumed that clustering is also possible the other way around. By grouping genes based on their cell-type specific expression, we aimed to determine a myeloid-specific gene set.
+
 We tried different methods to perform cell-type-derived gene clustering, including clustering all genes based on their expression profile across cell types, clustering the top 100 most variable genes based on all cell types, and clustering genes based on cell-type-derived principal components. However, these methods did not result in good clustering. The clusters contained highly different numbers of genes. Bigger clusters did not show enrichment for specific biological functions at all, whereas small clusters were only enriched in genes related with protein biosynthesis.
+
 Therefore, we decided to only use the top 10 percentile of most variable genes based on the gini coefficient. Subsequently, we aggregated the cell types into cell groups which had been determined by gene-derived cell clustering. The aggregation was performed by calculating the mean gene expression across cell groups and z-transform the expression per gene. Next, we performed k-means clustering and determined the optimal number of clusters by using the silhouette score. We visualized the mean gene expression across cell groups in the different centroids for k=10 and k=11 because this cluster amounts showed promising results. 
 
 <p align="center">
