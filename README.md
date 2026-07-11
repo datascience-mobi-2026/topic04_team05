@@ -11,6 +11,7 @@ Although immune cells share the same genomic sequence within an organism, they d
 
 ## Methods
 
+
 ## Results
 
 ### PC-based clustering captures consistent cell lineages
@@ -19,6 +20,36 @@ Although immune cells share the same genomic sequence within an organism, they d
 The same pipepline was applied to cluster cells based on their gene expression profile.
 
 ### Variable enhancers dominate myeloid-specific OCRs over promoters
+# Analysis of OCRs Driving Myeloid Cell Differentiation
+
+In this part of the analysis, we aimed to determine which type of OCRs drive the differentiation into myeloid cells. 
+
+### 1. Signal Variability of Promoters and Enhancers
+
+We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to their closest gene, while **Enhancers** represent distal regulatory elements. 
+
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (following the approach by *Yoshida et al.* [3]). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
+
+![Signal Variability Histogram](data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png)
+
+As shown in this density plot (which reads like a histogram), the average Gini coefficient is significantly higher in **Enhancer OCRs** compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and play a more critical role in cell-type-specific regulation compared to promoters.
+
+### 2. Myeloid-Specific OCR Enrichment
+
+To link this variability directly to lineage commitment, we performed a mean-based cell clustering to identify genes uniquely expressed in the myeloid cell cluster.
+
+Using these myeloid-specific genes, we identified the specific OCRs that correlate significantly with them via **Spearman rank correlation** within a genomic distance window of $< 100\text{ kb}$. These elements were classified as myeloid-specific OCRs.
+
+![Enhancer Enrichment Bar Plot](path/to/image_c6e413_right.jpg)
+
+As visualized in the bar graph, the vast majority of these myeloid-specific OCRs are distal enhancers:
+* **Distal Enhancers:** 98.5%
+* **Promoters:** 1.5%
+
+To ensure this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
+
+**Conclusion:** Ultimately, this analysis proves that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
+
 
 ### Cell-type-derived gene clusters reflect lineage-specfic functions
 
