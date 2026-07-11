@@ -26,6 +26,8 @@ The same pipepline was applied to cluster cells based on their gene expression p
 
 ### Myeloid-associated TF motifs link to immune functions
 
+Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
+
 ## Highlights
 
 ## References
