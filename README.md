@@ -15,7 +15,9 @@ Although immune cells share the same genomic sequence within an organism, they d
 ## Results
 
 ### PC-based clustering captures consistent cell lineages
-Our goal of identifying OCRs and Genes important in myeloid differentiation hinges on a central hypothesis: That myeloid cells - or more broadly all immune cell types are close by to other related cells in OCR and gene expression space. To test this hypothesis we conducted unsupervised clustering of our cell types and later on labelled them to qualitatively compare the clusters to actual biological lineages and evaluate the plausibility of our central hypothesis. As a form of dimensionality reduction, we used principle component analysis (PCA) and only clustered according to OCRs/genes with the highest variance. Across k-Means Clustering with different starting seeds, UMAPs and hierarchical, agglomerative clustering with different distance metrics and linkage methods, the clusters remained remarkeably stable, with most cells initially assigned to us as "myeloid" clustering together. Also noteable, within both OCR accesibility analysis and gene expression analysis myeloid cells formed similar clusters, largely seperated from all other cell types.
+Our goal of identifying OCRs and genes involved in myeloid differentiation relies on the central assumption that myeloid cells — and, more broadly, related immune cell types — occupy similar regions in OCR accessibility and gene-expression space. To test this assumption, we first performed unsupervised clustering of cell types and qualitatively compared the resulting clusters with known biological lineages.
+
+As an initial dimensionality-reduction approach, we used principal component analysis (PCA) on OCR accessibility and gene-expression profiles. Across KMeans clustering with different initializations, UMAP visualizations, and hierarchical agglomerative clustering with different distance metrics and linkage methods, the resulting cell-type clusters were remarkably stable. Most cell types initially assigned to the myeloid group clustered together, and both OCR accessibility and gene-expression analyses recovered a largely coherent myeloid cluster separated from most other immune cell types.
 
 <p align="center">
   <img src="data/figures/both_cell_clustering_heatmaps.png" alt="Heatmaps for OCR and gene-expression based cell clustering">
@@ -31,7 +33,7 @@ Our goal of identifying OCRs and Genes important in myeloid differentiation hing
 
 </details>
 
-The same pipepline was applied to cluster cells based on their gene expression profile.
+This supports the central assumption that myeloid-associated OCR and gene-expression patterns capture biologically meaningful lineage structure. At the same time, differences between OCR-based and gene-expression-based clustering, such as the positioning of stem/progenitor-like and dendritic-cell-associated populations, suggest that chromatin accessibility and transcriptional state capture related but non-identical aspects of cell identity.
 
 ### Variable enhancers dominate myeloid-specific OCRs over promoters
 #### Analysis of OCRs Driving Myeloid Cell Differentiation
@@ -97,6 +99,29 @@ Our second approach to identify meyloid-specific genes was to calculate the mean
 The enrichment of biological functions related to phagosome maturation, lysosomal degradation, and innate immune effector functions. Therefore, we concluded that the gene set is characteristic for myeloid cells and used it for downstream analysis.
 
 ### Myeloid-specfic OCR accessibility drives Alox5ap expression
+
+To connect our myeloid specific OCRs and genes and to try to derive possible regulatory relationships between them, we conducted correlation coefficient and regression coefficient analysis. We used Elastic Net for our regression coefficients. To evaluate how well our OCRs could predict gene expression we qualitatively examined genomic track plots. 
+
+<details>
+<summary><strong>Details on our choice of Elastic Net</strong></summary>
+
+#ToDo
+
+</details>
+
+As a preselection criterion we trained Elastic Net Models on all cells, only myeloid cells and only non-myeloid cells and looked at the genes whose gene-OCR pairs had the biggest difference between myeloid coefficient and non-myeloid coffiecinet, suggesting that the corresponding OCR is more important for myeloid gene expression than non-myeloid gene expression.
+<p align="center">
+  <img src="data/figures/Alox5ap_short.png" alt="genomic track plot for Alox5Ap" width="700">
+</p>
+
+<details>
+<summary><strong>Genomic track plot of Alox5ap for all cell types</strong></summary>
+
+<p align="center">
+  <img src="data/figures/Alox5Ap_complete.png.png" alt="genomic track plot for Alox5Ap with all cell types" width="700">
+</p>
+
+</details>
 
 ### Myeloid-associated TF motifs link to immune functions
 
