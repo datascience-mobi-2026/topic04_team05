@@ -22,6 +22,29 @@ The same pipepline was applied to cluster cells based on their gene expression p
 
 ### Cell-type-derived gene clusters reflect lineage-specfic functions
 
+Previous results have confirmed that cell types can be clustered based on their gene expression. We therefore assumed that clustering is also possible the other way around. By grouping genes based on their cell-type specific expression, we aimed to determine a myeloid-specific gene set.
+We tried different methods to perform cell-type-derived gene clustering, including clustering all genes based on their expression profile across cell types, clustering the top 100 most variable genes based on all cell types, and clustering genes based on cell-type-derived principal components. However, these methods did not result in good clustering. The clusters contained highly different numbers of genes. Bigger clusters did not show enrichment for specific biological functions at all, whereas small clusters were only enriched in genes related with protein biosynthesis.
+Therefore, we decided to only use the top 10 percentile of most variable genes based on the gini coefficient. Subsequently, we aggregated the cell types into cell groups which had been determined by gene-derived cell clustering. The aggregation was performed by calculating the mean gene expression across cell groups and z-transform the expression per gene. Next, we performed k-means clustering and determined the optimal number of clusters by using the silhouette score. We visualized the mean gene expression across cell groups in the different centroids for k=10 and k=11 because this cluster amounts showed promising results. 
+
+<p align="center">
+  <img src="data/figures/2.2 gene expression across clusters.png" alt="Gene expression across clusters" width="700">
+</p>
+
+To validate the gene clustering, we used gene ontology enrichment and determined the biological function of the different clusters. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for this centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways and the cluster of granulocytes exhibits genes associated with granules.
+
+<p align="center">
+  <img src="data/figures/2.2 GO enrichment across clusters original.png" alt="GO enrichment across clusters" width="700">
+</p>
+
+
+Our second approach to identify meyloid-specific genes was to calculate the mean gene expression of myeloid cells and the other cell types after z-transformation. The 250 genes with the highest difference in mean between both groups were analysed by gene ontology enrichment. 
+
+<p align="center">
+  <img src="data/figures/2.2 GO enrichment of top 250 myeloid genes.png" alt="GO enrichment across clusters" width="700">
+</p>
+
+The enrichment of biological functions related to phagosome maturation, lysosomal degradation, and innate immune effector functions. Therefore, we concluded that the gene set is characteristic for myeloid cells and used it for downstream analysis.
+
 ### Myeloid-specfic OCR accessibility drives Alox5ap expression
 
 ### Myeloid-associated TF motifs link to immune functions
