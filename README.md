@@ -1,13 +1,16 @@
 # topic04_team05
 ATAC-ing Myeloid Cell Identity
+
 Jordan, E., Karlein, J., Reisert, M., Schreiber, J.
+
 Topic 4.5: Gene Regulation of Immune Cells; Supervisor: Dr. Alexander Sasse
+
 Bachelor Molecular Biotechnology - IPMB, Data Analysis Project - Summer Semester 2026
 
 ## Table of Contents
 
 ## Introduction
-Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [1]. These identities are shaped by gene expression, which is controlled by upstream regulatory mechanisms. To investigate these mechanisms,ATAC-seq enables genome-wide profiling of open chromatin regions (OCRs) [2]. Using the mouse immune-cell regulatory atlas by Yoshida et al. [3], we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
+Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [1]. Despite the vital importance of a functional immune system for the organism, critical gaps remain in our understanding of the differentiation cascade from hematopoietic stem cells into mature immune cells. Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of ATAC-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [2]. A major milestone was achieved by Yoshida et al. who systemically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [3]. Using the mouse immune-cell regulatory atlas by Yoshida et al., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
 
 ## Methods
 
@@ -40,19 +43,19 @@ This supports the central assumption that myeloid-associated OCR and gene-expres
 
 In this part of the analysis, we aimed to determine which type of OCRs drive the differentiation into myeloid cells. 
 
-### 1. Signal Variability of Promoters and Enhancers
+#### 1. Signal Variability of Promoters and Enhancers
 
-We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to their closest gene, while **Enhancers** represent distal regulatory elements. 
+We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene. 
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (following the approach by *Yoshida et al.* [3]). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (following the approach of *Yoshida et al.* [3]). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
 
 <p align="center">
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Cool plot I wanna talk about" width="700">
 </p>
 
-As shown in this density plot (which reads like a histogram), the average Gini coefficient is significantly higher in **Enhancer OCRs** compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and play a more critical role in cell-type-specific regulation compared to promoters.
+As shown in this density plot (which reads like a histogram), the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and play a more critical role in cell-type-specific regulation compared to promoters.
 
-### 2. Myeloid-Specific OCR Enrichment
+#### 2. Myeloid-Specific OCR Enrichment
 
 To link this variability directly to lineage commitment, we performed a PC-based cell clustering to identify genes uniquely expressed in the myeloid cell cluster by using a [mean-based approach](#myeloid-specific_gene_identification).
 
@@ -66,7 +69,7 @@ As visualized in the bar graph, the vast majority of these myeloid-specific OCRs
 * **Distal Enhancers:** 98.5%
 * **Promoters:** 1.5%
 
-To ensure this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
+To ensure that this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
 
 Ultimately, this analysis proves that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
 
@@ -77,7 +80,7 @@ Previous results have confirmed that cell types can be clustered based on their 
 
 We tried different methods to perform cell-type-derived gene clustering, including clustering all genes based on their expression profile across cell types, clustering the top 100 most variable genes based on all cell types, and clustering genes based on cell-type-derived principal components. However, these methods did not result in good clustering. The clusters contained highly different numbers of genes. Bigger clusters did not show enrichment for specific biological functions at all, whereas small clusters were only enriched in genes related with protein biosynthesis.
 
-Therefore, we decided to only use the top 10 percentile of most variable genes based on the gini coefficient. Subsequently, we aggregated the cell types into cell groups which had been determined by gene-derived cell clustering. The aggregation was performed by calculating the mean gene expression across cell groups and z-transform the expression per gene. Next, we performed k-means clustering and determined the optimal number of clusters by using the silhouette score. We visualized the mean gene expression across cell groups in the different centroids for k=10 and k=11 because this cluster amounts showed promising results. 
+Therefore, we decided to only use the top 10 percentile of most variable genes based on the gini coefficient. Subsequently, we aggregated the cell types into cell groups which had been determined by gene-derived cell clustering. The aggregation was performed by calculating the mean gene expression within cell groups and z-transform the expression per gene. Next, we performed k-means clustering and determined the optimal number of clusters by using the silhouette score. We visualized the mean gene expression across cell groups in the different centroids for k=10 and k=11 because this cluster amounts showed promising results. 
 
 <p align="center">
   <img src="data/figures/2.2 gene expression across clusters.png" alt="Gene expression across clusters" width="700">
@@ -96,7 +99,7 @@ Our second approach to identify meyloid-specific genes was to calculate the mean
   <img src="data/figures/2.2 GO enrichment of top 250 myeloid genes.png" alt="GO enrichment across clusters" width="700">
 </p>
 
-The enrichment of biological functions related to phagosome maturation, lysosomal degradation, and innate immune effector functions. Therefore, we concluded that the gene set is characteristic for myeloid cells and used it for downstream analysis.
+The enrichment of biological functions relates to phagosome maturation, lysosomal degradation, and innate immune effector functions. Therefore, we concluded that the gene set is characteristic for myeloid cells and used it for downstream analysis.
 
 ### Myeloid-specfic OCR accessibility drives Alox5ap expression
 
@@ -146,6 +149,7 @@ Using the previously determined cell-line specific OCRs we were able to filter f
 
 
 ## References
+
 [1] Weiskopf et al. (2016). Myeloid Cell Origins, Differentiation, and Clinical Implications. Microbiology Spectrum, 4(5), 1-17.
 
 [2] Buenrostro et al. (2013). Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. Nature Methods, 10(12), 1213–1218.
