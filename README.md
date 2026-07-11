@@ -17,8 +17,8 @@ Although immune cells share the same genomic sequence within an organism, they d
 ### PC-based clustering captures consistent cell lineages
 Our goal of identifying OCRs and Genes important in myeloid differentiation hinges on a central hypothesis: That myeloid cells - or more broadly all immune cell types are close by to other related cells in OCR and gene expression space. To test this hypothesis we conducted unsupervised clustering of our cell types and later on labelled them to qualitatively compare the clusters to actual biological lineages and evaluate the plausibility of our central hypothesis. As a form of dimensionality reduction, we used principle component analysis (PCA) and only clustered according to OCRs/genes with the highest variance. Across k-Means Clustering with different starting seeds, UMAPs and hierarchical, agglomerative clustering with different distance metrics and linkage methods, the clusters remained remarkeably stable, with most cells initially assigned to us as "myeloid" clustering together. Also noteable, within both OCR accesibility analysis and gene expression analysis myeloid cells formed similar clusters, largely seperated from all other cell types.
 
-<p align="center>
-<img src="data/figures/both_cell_clustering_heatmaps.png" alt="Heatmaps for OCR and gene-expression based cell clustering">
+<p align="center">
+  <img src="data/figures/both_cell_clustering_heatmaps.png" alt="Heatmaps for OCR and gene-expression based cell clustering">
 </p>
 
 <details>
