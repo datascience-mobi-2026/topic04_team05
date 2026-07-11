@@ -38,7 +38,7 @@ As shown in this density plot (which reads like a histogram), the average Gini c
 
 ### 2. Myeloid-Specific OCR Enrichment
 
-To link this variability directly to lineage commitment, we performed a mean-based cell clustering to identify genes uniquely expressed in the myeloid cell cluster.
+To link this variability directly to lineage commitment, we performed a PC-based cell clustering to identify genes uniquely expressed in the myeloid cell cluster by using a [mean-based approach](#myeloid-specific_gene_identification).
 
 Using these myeloid-specific genes, we identified the specific OCRs that correlate significantly with them via **Spearman rank correlation** within a genomic distance window of $< 100\text{ kb}$. These elements were classified as myeloid-specific OCRs.
 
@@ -71,7 +71,7 @@ To validate the gene clustering, we used gene ontology enrichment and determined
   <img src="data/figures/2.2 GO enrichment across clusters original.png" alt="GO enrichment across clusters" width="700">
 </p>
 
-
+<a id="myeloid-specific_gene_identification"></a>
 Our second approach to identify meyloid-specific genes was to calculate the mean gene expression of myeloid cells and the other cell types after z-transformation. The 250 genes with the highest difference in mean between both groups were analysed by gene ontology enrichment. 
 
 <p align="center">
