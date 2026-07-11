@@ -52,7 +52,7 @@ As visualized in the bar graph, the vast majority of these myeloid-specific OCRs
 
 To ensure this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
 
-**Conclusion:** Ultimately, this analysis proves that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
+Ultimately, this analysis proves that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
 
 
 ### Cell-type-derived gene clusters reflect lineage-specfic functions
@@ -100,7 +100,6 @@ Using the previously determined cell-line specific OCRs we were able to filter f
 
 * **Non-Linear Modeling:** Implement machine learning approaches, such as **Random Forests**, to uncover complex, non-linear regulatory relationships.
 * **Network Refinement:** Integrate TF motif data with cell-type-specific TF expression profiles to construct and refine gene regulatory networks in myeloid cells.
-
 
 
 ## References
