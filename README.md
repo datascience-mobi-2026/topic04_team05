@@ -86,7 +86,7 @@ The enrichment of biological functions related to phagosome maturation, lysosoma
 
 ### Myeloid-associated TF motifs link to immune functions
 
-Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
+Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF and thus to validate our findings.
 
 ## 🚀 Key Highlights & Findings
 
