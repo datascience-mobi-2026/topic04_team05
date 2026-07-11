@@ -100,7 +100,7 @@ The enrichment of biological functions related to phagosome maturation, lysosoma
 
 ### Myeloid-specfic OCR accessibility drives Alox5ap expression
 
-To connect our myeloid specific OCRs and genes and to try to derive possible regulatory relationships between them, we conducted correlation coefficient and regression coefficient analysis. We used Elastic Net for our regression coefficients. To evaluate how well our OCRs could predict gene expression we qualitatively examined genomic track plots. 
+To connect myeloid-enriched OCRs with potential target genes and infer candidate regulatory relationships, we combined correlation-based filtering with Elastic Net regression. Elastic Net coefficients were used to estimate how strongly individual OCRs contributed to the prediction of gene expression. To qualitatively evaluate selected OCR–gene relationships, we visualized candidate loci using genomic track plots.
 
 <details>
 <summary><strong>Details on our choice of Elastic Net</strong></summary>
@@ -113,12 +113,16 @@ As a preselection criterion we trained Elastic Net Models on all cells, only mye
 <p align="center">
   <img src="data/figures/Alox5ap_short.png" alt="genomic track plot for Alox5Ap" width="700">
 </p>
+The Alox5ap locus provides an example of a candidate OCR–gene relationship recovered by our filtering strategy. Several OCRs near Alox5ap showed increased accessibility in myeloid cell types, particularly in granulocytes, macrophages, monocytes, and dendritic-cell-associated populations. This accessibility pattern broadly matched the scaled Alox5ap RNA-expression profile, supporting a potential regulatory link between myeloid-accessible OCRs and Alox5ap expression.
 
+Alox5ap encodes a key component of the leukotriene synthesis pathway and is therefore functionally connected to myeloid inflammatory responses. This locus illustrates how myeloid-specific chromatin accessibility, OCR–gene regression coefficients, and gene-expression patterns can be integrated to identify candidate regulatory relationships. However, comparable OCR–RNA agreement was not observed across all candidate loci, indicating that Alox5ap represents a particularly clear example rather than a generalizable pattern across the full candidate set.
+
+Thus, robust identification of gene regulatory network edges and nodes will require further refinement of both the initial candidate selection and the downstream OCR–gene filtering strategy.
 <details>
 <summary><strong>Genomic track plot of Alox5ap for all cell types</strong></summary>
 
 <p align="center">
-  <img src="data/figures/Alox5Ap_complete.png.png" alt="genomic track plot for Alox5Ap with all cell types" width="700">
+  <img src="data/figures/Alox5Ap_complete.png" alt="genomic track plot for Alox5Ap with all cell types" width="700">
 </p>
 
 </details>
