@@ -37,6 +37,10 @@ Although immune cells share the same genomic sequence within an organism, they d
 
 <details>
 <summary><strong>Methodological details for our QC and Data Cleanup</strong></summary>
+Relevant notebooks:
+ * [QC](scripts/1.1%20Quality%20control.ipynb)
+ * [Signal variability](scripts/1.2%20Signal%20variability%20across%20CREs.ipynb)
+
 The QC metrics reported by *Yoshida et al.* fulfilled typical requirements for ATAC-seq read quality [[4]](#ref-4), and we therefore did not exclude any cell types based on QC criteria. However, since a newer version of the genomic blacklist was available, we applied this updated blacklist and removed 3,908 additional high-signal regions from the OCR set.
 
 For all analyses integrating chromatin accessibility and gene expression, we restricted the dataset to cell types that were present in both the ATAC-seq and RNA-seq data. This ensured that OCR accessibility and gene-expression patterns could be compared directly across the same set of cell types.
@@ -48,6 +52,10 @@ Finally, downstream OCR–gene association analyses were restricted to genes tha
 ## Results
 
 ### PC-based clustering captures consistent cell lineages
+Relevant Notebooks:
+* [OCR-based clustering](scripts/1.3_Cell_type_clustering.ipynb)
+* [Gene expression-based clustering](scripts/2.1%20BasedOn1.3ConsistencyBetweenModalities.ipynb)
+
 Our goal of identifying OCRs and genes involved in myeloid differentiation relies on the central assumption that myeloid cells — and, more broadly, related immune cell types — occupy similar regions in OCR accessibility and gene-expression space. To test this assumption, we first performed unsupervised clustering of cell types and qualitatively compared the resulting clusters with known biological lineages.
 
 As an initial dimensionality-reduction approach, we used principal component analysis (PCA) on OCR accessibility and gene-expression profiles. Across KMeans clustering with different initializations, UMAP visualizations, and hierarchical agglomerative clustering with different distance metrics and linkage methods, the resulting cell-type clusters were remarkably stable.
