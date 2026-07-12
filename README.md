@@ -30,7 +30,11 @@ Data Analysis Project · Summer Semester 2026
 - [References](#references)
 
 ## Introduction
-Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [[1]](#ref-1). Despite the vital importance of a functional immune system for the organism, critical gaps remain in our understanding of the differentiation cascade from hematopoietic stem cells into mature immune cells. Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of ATAC-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [[2]](#ref-2). A major milestone was achieved by Yoshida et al. who systemically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida et al., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
+Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [[1]](#ref-1). Despite the vital importance of a functional immune system for the organism, critical gaps remain in our understanding of the differentiation cascade from hematopoietic stem cells into mature immune cells. 
+
+Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of Assay for Transposase-Accessible Chromatin (ATAC)-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [[2]](#ref-2). 
+
+A major milestone was achieved by Yoshida *et al*. who systematically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida *et al*., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
 
 ## Methods
 
@@ -50,7 +54,7 @@ Although immune cells share the same genomic sequence within an organism, they d
 
 <p>
 
-The QC metrics reported by *Yoshida et al.* fulfilled typical requirements for ATAC-seq read quality [[4]](#ref-4), and we therefore did not exclude any cell types based on QC criteria. However, since a newer version of the genomic blacklist was available, we applied this updated blacklist and removed 3,908 additional high-signal regions from the OCR set.
+The QC metrics reported by Yoshida *et al.* fulfilled typical requirements for ATAC-seq read quality [[4]](#ref-4), and we therefore did not exclude any cell types based on QC criteria. However, since a newer version of the genomic blacklist was available, we applied this updated blacklist and removed 3,908 additional high-signal regions from the OCR set.
 
 For all analyses integrating chromatin accessibility and gene expression, we restricted the dataset to cell types that were present in both the ATAC-seq and RNA-seq data. This ensured that OCR accessibility and gene-expression patterns could be compared directly across the same set of cell types.
 
@@ -67,7 +71,7 @@ Relevant Notebooks:
 
 Our goal of identifying OCRs and genes involved in myeloid differentiation relies on the central assumption that myeloid cells — and, more broadly, related immune cell types — occupy similar regions in OCR accessibility and gene-expression space. To test this assumption, we first performed unsupervised clustering of cell types and qualitatively compared the resulting clusters with known biological lineages.
 
-As an initial dimensionality-reduction approach, we used principal component analysis (PCA) on OCR accessibility and gene-expression profiles. Across KMeans clustering with different initializations, UMAP visualizations, and hierarchical agglomerative clustering with different distance metrics and linkage methods, the resulting cell-type clusters were remarkably stable.
+As an initial dimensionality-reduction approach, we used principal component analysis (PCA) on OCR accessibility and gene-expression profiles. Across K-Means clustering with different initializations, UMAP visualizations, and hierarchical agglomerative clustering with different distance metrics and linkage methods, the resulting cell-type clusters were remarkably stable.
 
 <details>
 <summary><strong>Methodological details for our cell type clustering</strong></summary>
@@ -78,13 +82,13 @@ For the OCR-based analysis, we first used all OCRs that passed the systematic an
 
 Cell types were then represented in principal component space. We applied several complementary clustering approaches. 
 
-First, KMeans clustering was performed across a range of cluster numbers, and candidate values of k were evaluated using silhouette scores and biological interpretability. We additionally used UMAP as a qualitative visualization to assess whether the observed grouping was also visible in a nonlinear two-dimensional embedding.
+First, K-Means clustering was performed across a range of cluster numbers, and candidate values of k were evaluated using silhouette scores and biological interpretability. We additionally used UMAP as a qualitative visualization to assess whether the observed grouping was also visible in a nonlinear two-dimensional embedding.
 
 Second, we performed hierarchical agglomerative clustering in PC space. Different distance metrics and linkage methods were compared, including Euclidean, correlation, cosine, and cityblock distances combined with average, complete, or single linkage. Clustering quality was evaluated using silhouette scores across multiple values of k. Since silhouette scores alone do not guarantee biological interpretability, we further inspected the dendrograms and cluster assignments of the best-performing methods, focusing on biologically reasonable values of k and on the placement of known immune lineages, especially myeloid-associated cell types.
 
-For the OCR-based clustering, correlation distance with average linkage provided a biologically coherent and comparatively fine-grained representation of the cell-type relationships. We therefore used the correlation-average solution as the basis for defining related cell-type groups in downstream OCR analyses. Plasmacytoid dendritic cells were treated as a separate group because they showed unstable placement across KMeans, UMAP, and alternative hierarchical clustering configurations.
+For the OCR-based clustering, correlation distance with average linkage provided a biologically coherent and comparatively fine-grained representation of the cell-type relationships. We therefore used the correlation-average solution as the basis for defining related cell-type groups in downstream OCR analyses. Plasmacytoid dendritic cells were treated as a separate group because they showed unstable placement across K-Means, UMAP, and alternative hierarchical clustering configurations.
 
-The gene-expression-based analysis followed the same general workflow to test whether transcriptomic cell-type relationships were consistent with the OCR-based structure. PCA, KMeans clustering, UMAP visualization, and hierarchical clustering were applied to the RNA-seq expression matrix.
+The gene-expression-based analysis followed the same general workflow to test whether transcriptomic cell-type relationships were consistent with the OCR-based structure. PCA, K-Means clustering, UMAP visualization, and hierarchical clustering were applied to the RNA-seq expression matrix.
 
 </details>
 
@@ -115,12 +119,12 @@ In this part of the analysis, we aimed to determine which types of OCRs characte
 
 #### 1. Signal Variability of Promoters and Enhancers
 
-We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene (matching the definiton from *Yoshida et al.* )
+We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $>1\text{ kb}$ to the next gene (matching the definition from Yoshida *et al.* )
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*[[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of Yoshida *et al.*[[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
-  <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
+  <img src="data/figures/Gini_Density_Plot_Enhancer_Promoters_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
 
 As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
@@ -131,7 +135,7 @@ As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** 
 
 To link enhancer variability to lineage-associated chromatin accessibility, we identified OCRs with preferential accessibility in myeloid cells. Because OCR clustering was computationally demanding and sensitive to overall accessibility levels, we used Gini-based preselection and aggregated related cell types into mean accessibility profiles before clustering.
 
-Using both KMeans and hierarchical clustering, we identified myeloid-associated OCR sets and compared their overlap. The intersection of both approaches showed strong myeloid-specific accessibility and was therefore used as a robust candidate set of myeloid-specific OCRs for downstream analysis.
+Using both K-Means and hierarchical clustering, we identified myeloid-associated OCR sets and compared their overlap. The intersection of both approaches showed strong myeloid-specific accessibility and was therefore used as a robust candidate set of myeloid-specific OCRs for downstream analysis.
 
 <details>
 <summary><strong>Methodological details for our OCR identification</strong></summary>
@@ -143,13 +147,13 @@ Second, the choice of filtering metric strongly influenced the resulting cluster
 
 Third, classical clustering approaches in the full cell-type space, as well as PCA-based dimensionality reduction, did not produce stable and biologically meaningful OCR clusters. PCA also introduced the additional challenge of recovering cell-type specificity from PC loadings. We therefore used our previous cell-type clustering results to aggregate related cell types into mean accessibility profiles. This biologically guided dimensionality reduction preserved lineage-associated accessibility patterns while reducing the complexity of the OCR matrix.
 
-Using these grouped mean accessibility profiles, we performed both KMeans and hierarchical clustering with different distance metrics and linkage methods. We evaluated the resulting clusterings using silhouette score analysis, centroid accessibility profiles, and direct comparison between KMeans- and hierarchical-clustering-derived OCR sets.
+Using these grouped mean accessibility profiles, we performed both K-Means and hierarchical clustering with different distance metrics and linkage methods. We evaluated the resulting clusterings using silhouette score analysis, centroid accessibility profiles, and direct comparison between K-Means- and hierarchical-clustering-derived OCR sets.
 
-The best-performing KMeans and hierarchical approaches identified substantially overlapping myeloid-associated OCR sets, with an intersection-over-union of 0.5809. OCRs selected by both methods showed markedly higher accessibility in myeloid cells compared with non-myeloid cells, with a mean myeloid-vs-non-myeloid z-transformed accessibility difference of 1.71 and a median difference of 1.77. We therefore used the intersection of both myeloid-associated OCR sets as a robust candidate set of myeloid-specific OCRs.
+The best-performing K-Means and hierarchical approaches identified substantially overlapping myeloid-associated OCR sets, with an intersection-over-union of 0.5809. OCRs selected by both methods showed markedly higher accessibility in myeloid cells compared with non-myeloid cells, with a mean myeloid-vs-non-myeloid z-transformed accessibility difference of 1.71 and a median difference of 1.77. We therefore used the intersection of both myeloid-associated OCR sets as a robust candidate set of myeloid-specific OCRs.
 </details>
 
 <p align="center">
-  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Bar_plot_promoters_vs_enhancers" width="700">
+  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promoters_vs_Enhancers_recreation_ReadMe.png" alt="Bar_plot_promoters_vs_enhancers" width="700">
 </p>
 
 As visualized in the bar graph, the vast majority of these myeloid-specific OCRs are distal enhancers:
@@ -171,7 +175,7 @@ Previous analyses showed that immune cell types can be grouped according to thei
 
 Following the workflow established for [OCR clustering](#myeloid-specific_OCR_identification), we focused on genes with uneven expression across cell types by selecting the top 10% of genes with the highest Gini coefficients. Related cell types were then aggregated into broader cell groups based on our previous gene-expression-based cell clustering. For each gene, expression values were z-transformed across cell types and averaged within these related cell groups.
 
-Using this reduced gene-by-cell-group matrix, we performed KMeans clustering and evaluated different cluster numbers using silhouette score analysis and centroid interpretability. Based on these criteria we selected k = 11 as the final gene-clustering solution.
+Using this reduced gene-by-cell-group matrix, we performed K-Means clustering and evaluated different cluster numbers using silhouette score analysis and centroid interpretability. Based on these criteria we selected k = 11 as the final gene-clustering solution.
 
 <p align="center">
   <img src="data/figures/2.2 gene expression k=11.png" alt="Gene expression across cluster k=11" width="700">
@@ -186,7 +190,7 @@ To address this, we used the Gini coefficient as a filtering criterion, analogou
 
 We then reduced dimensionality by aggregating related cell types into cell groups. These groups were based on the previously established gene-expression-derived cell clustering. For each gene, expression values were z-transformed across cell types to make genes comparable regardless of their absolute expression level. We then calculated the mean z-transformed expression within each related cell group, resulting in a reduced gene-by-cell-group matrix.
 
-Using this grouped mean expression matrix, we performed KMeans clustering and evaluated different values of k using silhouette score analysis and centroid heatmaps. 
+Using this grouped mean expression matrix, we performed K-Means clustering and evaluated different values of k using silhouette score analysis and centroid heatmaps. 
 <p align="center">
   <img src="data/figures/2.2_gene_expression_both_10_and_11.png" alt="Gene expression across clusters k=10 and k=11" width="700">
 </p>
@@ -263,22 +267,7 @@ Relevant notebooks:
 * [TF motif enrichment analysis](scripts/3.0%20Transcription%20Factor%20Activity.ipynb)
 * [Regression-based thresholds](scripts/2.4_Regression_Analysis.ipynb)
 
-To identify transcription factor (TF) motifs associated with myeloid‑specific regulatory activity, we first quantified motif enrichment in myeloid‑specific open chromatin regions (OCRs). For each motif, we counted how often it occurred in OCRs accessible in myeloid cell types compared to all other cell types. A chi‑square test was used to assess statistical overrepresentation, and Benjamini–Hochberg correction was applied to control the false‑discovery rate. This procedure yielded a ranked list of TF motifs enriched in myeloid‑specific OCRs.
-
-To connect these motifs to potential target genes, we combined correlation‑based filtering with regression‑based prioritization. OCR–gene associations were retained only when both correlation and regression coefficients supported a positive relationship between motif‑bearing OCR accessibility and gene expression. (hier eine erklärung warum das gemacht wurde!!!!)
-
-Genes linked to myeloid‑accessible TF motifs displayed Gene Ontology (GO) enrichments characteristic of innate immune function. Enriched categories included chemokine receptor binding, vacuolar lumen‑associated processes, and other pathways relevant to myeloid inflammatory responses. These GO enrichments provide functional context for the TF motifs identified through statistical enrichment in myeloid‑specific OCRs and 
-<details>
-<summary><strong>Details on motif selection and gene linkage</strong></summary>
-
-Motifs were selected based on their overrepresentation in myeloid‑specific OCRs. For each motif, we quantified how frequently the TF-motif was found in OCRs that were previously linked to myeloid cell identity compared to all other OCRs. hi‑square testing was used to identify motifs with statistically significant enrichment in myeloid‑identity‑related OCRs. Yates correction was applied within the chi‑square test, and Benjamini–Hochberg correction was used to adjust p‑values across all motifs.
-
-After identifying OCRs that contained the enriched TF motifs, we linked these OCRs to genes using correlation‑based filtering and regression‑based scoring from earlier steps in the pipeline. This allowed us to obtain gene sets associated with each motif group. These gene sets were then used as input for GO enrichment analysis, providing functional annotations for genes connected to myeloid‑accessible TF motifs.
-
-</details>
-
-For candidate prioritization, we focused on motifs enriched in myeloid‑specific OCRs and examined the genes linked to these motifs through correlation and regression filtering. GO enrichment analysis of these genes highlights biological processes consistent with myeloid cell identity, providing functional support for the inferred regulatory relationships.
-#wäre super, wenn irgendjemand hier noch mal das Bild reinmachen würde, ich kann das leider nicht generieren
+Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myeloid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myeloid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
 #ToDo
 -> ref 5 einbauen
 
@@ -315,18 +304,18 @@ For candidate prioritization, we focused on motifs enriched in myeloid‑specifi
 <summary><strong>Show references</strong></summary>
 
 <a id="ref-1"></a>
-[1] Weiskopf et al. (2016). Myeloid Cell Origins, Differentiation, and Clinical Implications. *Microbiology Spectrum*, 4(5), 1–17.
+[1] Weiskopf *et al*. (2016). Myeloid Cell Origins, Differentiation, and Clinical Implications. *Microbiology Spectrum*, 4(5), 1–17.
 
 <a id="ref-2"></a>
-[2] Buenrostro et al. (2013). Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. *Nature Methods*, 10(12), 1213–1218.
+[2] Buenrostro *et al*. (2013). Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. *Nature Methods*, 10(12), 1213–1218.
 
 <a id="ref-3"></a>
-[3] Yoshida et al. (2019). The cis-Regulatory Atlas of the Mouse Immune System. *Cell*, 176(4), 897–912.
+[3] Yoshida *et al*. (2019). The cis-Regulatory Atlas of the Mouse Immune System. *Cell*, 176(4), 897–912.
 
 <a id="ref-4"></a>
-[4] Yan et al. (2020). From reads to insight: a hitchhiker's guide to ATAC-seq data analysis. *Genome Biology*, 21, 22.
+[4] Yan *et al*. (2020). From reads to insight: a hitchhiker's guide to ATAC-seq data analysis. *Genome Biology*, 21, 22.
 
 <a id="ref-5"></a>
-[5] Feinberg et al. (2007). The Kruppel-like factor KLF4 is a critical regulator of monocyte differentiation. *EMBO Journal*, 26(18), 4138–4148.
+[5] Feinberg *et al*. (2007). The Kruppel-like factor KLF4 is a critical regulator of monocyte differentiation. *EMBO Journal*, 26(18), 4138–4148.
 
 </details>
