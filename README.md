@@ -111,9 +111,9 @@ To ensure that this finding was not merely explained by the generally high abund
 Ultimately, this analysis suggests that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
 
 
-### Cell-type-derived gene clusters reflect lineage-specfic functions
+### Cell-type-derived gene clusters reflect lineage-specific functions
 
-Previous results have confirmed that cell types can be clustered based on their gene expression. We therefore hypothesized that clustering is also possible the other way around. By grouping genes based on their cell-type specific expression, we aimed to determine a myeloid-specific gene set.
+Previous analyses showed that immune cell types can be grouped according to their gene-expression profiles. We therefore asked whether genes could also be clustered based on their cell-type-associated expression patterns. By grouping genes in this way, we aimed to test whether broad lineage- and cell-type-associated gene clusters could be recovered and subsequently derive a focused myeloid-enriched gene set for downstream analysis.
 
 Following the workflow established for [OCR clustering](#myeloid-specific_OCR_identification), we focused on genes with uneven expression across cell types by selecting the top 10% of genes with the highest Gini coefficients. Related cell types were then aggregated into broader cell groups based on our previous gene-expression-based cell clustering. For each gene, expression values were z-transformed across cell types and averaged within these related cell groups.
 
@@ -143,7 +143,7 @@ We therefore selected k = 11 as the final gene-clustering solution. This choice 
 </details>
 
 
-To validate the gene clustering, we used gene ontology enrichment and determined the biological function of the different clusters. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for this centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways and the cluster of granulocytes exhibits genes associated with granules.
+To validate the gene clustering, we used Gene Ontology (GO) enrichment and determined the biological function of the different clusters. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for this centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways. The cluster of granulocytes exhibits genes associated with granules.
 
 <p align="center">
   <img src="data/figures/2.2 GO enrichment across clusters original.png" alt="GO enrichment across clusters" width="700">
@@ -159,7 +159,7 @@ For each gene, expression values were z-transformed across cell types. We then c
 
 The resulting GO enrichments were related to phagosome maturation, lysosomal degradation, vesicle and lysosome-associated compartments, and innate immune effector functions. This supports that the selected gene set captures characteristic myeloid biology. We therefore used these myeloid-enriched genes for downstream OCR–gene association and candidate regulatory network analyses.
 
-### Myeloid-specfic OCR accessibility drives Alox5ap expression
+### Myeloid-specific OCR accessibility drives Alox5ap expression
 
 To connect myeloid-enriched OCRs with potential target genes and infer candidate regulatory relationships, we combined correlation-based filtering with Elastic Net regression. Elastic Net coefficients were used to estimate how strongly individual OCRs contributed to the prediction of gene expression. To qualitatively evaluate selected OCR–gene relationships, we visualized candidate loci using genomic track plots.
 
@@ -181,19 +181,21 @@ For candidate prioritization, we fitted Elastic Net models across all cell types
 <p align="center">
   <img src="data/figures/Alox5ap_short.png" alt="genomic track plot for Alox5Ap" width="700">
 </p>
+
+
+</details>
 The Alox5ap locus provides an example of a candidate OCR–gene relationship recovered by our filtering strategy. Several OCRs near Alox5ap showed increased accessibility in myeloid cell types, particularly in granulocytes, macrophages, monocytes, and dendritic-cell-associated populations. This accessibility pattern broadly matched the scaled Alox5ap RNA-expression profile, supporting a potential regulatory link between myeloid-accessible OCRs and Alox5ap expression.
 
-Alox5ap encodes a key component of the leukotriene synthesis pathway and is therefore functionally connected to myeloid inflammatory responses. This locus illustrates how myeloid-specific chromatin accessibility, OCR–gene regression coefficients, and gene-expression patterns can be integrated to identify candidate regulatory relationships. However, comparable OCR–RNA agreement was not observed across all candidate loci, indicating that Alox5ap represents a particularly clear example rather than a generalizable pattern across the full candidate set.
+Alox5ap encodes a key component of the leukotriene synthesis pathway and is therefore functionally connected to myeloid inflammatory responses. This locus illustrates how myeloid-specific chromatin accessibility, OCR–gene regression coefficients, and gene-expression patterns can be integrated to identify candidate regulatory relationships. However, comparable OCR–RNA agreement was not observed across all candidate loci, indicating that Alox5ap represents a particularly clear example rather than a pattern that was equally apparent across all candidate loci.
 
 Thus, robust identification of gene regulatory network edges and nodes will require further refinement of both the initial candidate selection and the downstream OCR–gene filtering strategy.
+
 <details>
 <summary><strong>Genomic track plot of Alox5ap for all cell types</strong></summary>
 
 <p align="center">
   <img src="data/figures/Alox5Ap_complete.png" alt="genomic track plot for Alox5Ap with all cell types" width="700">
 </p>
-
-</details>
 
 ### Myeloid-associated TF motifs link to immune functions
 
