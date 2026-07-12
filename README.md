@@ -57,7 +57,7 @@ ATAC-seq identifies accessible chromatin using a hyperactive Tn5 transposase, wh
 For downstream analysis, chromatin-accessibility values for each OCR were assembled into an OCR-by-cell-type matrix, while gene-expression values were arranged into a corresponding gene-by-cell-type matrix. Restricting both datasets to shared cell types enabled the direct comparison of regulatory potential (represented by OCR accessibility) and transcriptional output (represented by gene expression) across the immune-cell panel.
 
 <details>
-<summary><strong>Methodological details for our QC and data cleanup of Yoshida *et al.*'s data</strong></summary>
+<summary><strong>Methodological details for QC and data cleanup of the Yoshida <em>et al.</em> dataset</strong></summary>
 <p>Relevant notebooks:</p>
 
 <ul>
