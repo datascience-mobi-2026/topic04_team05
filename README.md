@@ -237,17 +237,30 @@ Using the previously determined cell-line specific OCRs we were able to filter f
 -> ref 4 einbauen
 
 ## Key Highlights & Findings
+* **Lineage-consistent clustering:** Gene- and OCR-based cell-type clustering recovered major immune-cell lineages and provided the cellular framework for downstream regulatory network analysis.
 
-* **Lineage-Consistent Clustering:** Successfully generated gene- and OCR-based cell clusterings using Principal Component Analysis (PCA) that align with established cell lineages.
-* **Myeloid-Specific Genes:** Identified a distinct set of myeloid-specific genes uniquely expressed within the targeted cell groups.
-* **Regulatory Element Mapping:** Linked these cell-type-specific genes to their corresponding regulatory OCRs using correlation and regression analyses, confirming lineage-specific regulation.
-* **Genomic Validation:** Verified regulatory interactions visually via genomic track plots for key myeloid-specific genes.
-* **Transcription Factor (TF) Profiling:** Identified unique TF-binding motifs within the myeloid-specific OCRs that correlate significantly with innate immune functions.
+* **Myeloid-associated regulatory components:** Identified myeloid-enriched genes as candidate regulatory network targets and myeloid-enriched OCRs as candidate cis-regulatory elements with increased accessibility in myeloid compared with non-myeloid cells.
+
+* **Enhancer-dominated regulatory landscape:** Myeloid-specific OCRs were strongly enriched for distal enhancer-like regions compared with promoter-like regions, suggesting that myeloid-associated regulatory programs are primarily linked to distal regulatory elements.
+
+* **Candidate OCR–gene network edges:** Linked myeloid-enriched genes to nearby OCRs using correlation-based filtering and Elastic Net regression, thereby prioritizing candidate regulatory edges between accessible chromatin regions and target genes.
+
+* **Locus-level network examples:** Visualized selected candidate OCR–gene relationships, including the Alox5ap locus, using genomic track plots to illustrate how chromatin accessibility and gene expression can be integrated at individual regulatory loci.
+
+* **TF motif enrichment as candidate network nodes:** Identified transcription factor motifs enriched in myeloid-specific OCRs and connected motif-associated gene sets to immune-related GO terms, providing candidate TF-centered regulatory programs for future network refinement.
+
+
 
 ## Future Directions
+* **Non-linear regulatory modeling:** Apply machine learning approaches, such as Random Forests, to capture non-linear relationships between OCR accessibility, TF motif presence, and gene expression that may be missed by linear Elastic Net regression.
 
-* **Non-Linear Modeling:** Implement machine learning approaches, such as **Random Forests**, to uncover complex, non-linear regulatory relationships.
-* **Network Refinement:** Integrate TF motif data with cell-type-specific TF expression profiles to construct and refine gene regulatory networks in myeloid cells.
+* **Single-cell multi-omic resolution:** Generate or integrate single-cell multi-omic datasets combining chromatin accessibility and gene expression to infer OCR–gene relationships at higher cellular resolution and better distinguish regulatory links within specific myeloid subpopulations.
+
+* **TF-centered network refinement:** Integrate TF motif enrichment with cell-type-specific TF expression profiles to distinguish enriched motifs from likely active regulators and refine candidate gene regulatory networks in myeloid cells.
+
+* **Improved OCR–gene linking:** Incorporate additional evidence, such as genomic distance, or motif content, to better prioritize candidate OCR–gene edges.
+
+* **Experimental validation:** Validate prioritized regulatory links using targeted perturbation approaches, such as CRISPR interference, or deletion of candidate regulatory elements.
 
 
 ## References
