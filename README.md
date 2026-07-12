@@ -15,11 +15,12 @@ Data Analysis Project · Summer Semester 2026
 </div>
 
 ## Table of Contents
+
 - [Introduction](#introduction)
 - [Methods](#methods)
 - [Results](#results)
   - [PC-based clustering captures consistent cell lineages](#pc-based-clustering-captures-consistent-cell-lineages)
-  - [Variable enhancers dominate myeloid-specific OCRs over promoters](#variable-enhancers-dominate-myeloid-specific-ocrs-over-promoters)
+  - [Variable enhancers dominate myeloid-specific OCRs over promoters](#variable-enhancers-dominate-myeloid-specific-OCRs-over-promoters)
     - [Signal variability of promoters and enhancers](#1-signal-variability-of-promoters-and-enhancers)
     - [Myeloid-specific OCR enrichment](#2-myeloid-specific-ocr-enrichment)
   - [Cell-type-derived gene clusters reflect lineage-specific functions](#cell-type-derived-gene-clusters-reflect-lineage-specific-functions)
@@ -300,8 +301,6 @@ Thus, robust identification of gene regulatory network edges and nodes will requ
 
 </details>
 
-### Myeloid-associated TF motifs link to immune functions4
-
 <a id="myeloid-associated-tf-motifs-link-to-immune-functions"></a>
 <details open>
 <summary><h3>Myeloid-associated TF motifs link to immune functions</h3></summary>
@@ -336,8 +335,6 @@ Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichm
 <a id="key-highlights--findings"></a>
 <details open>
 <summary><h2>Key Highlights & Findings</h2></summary>
-
-## Key Highlights & Findings
 * **Lineage-consistent clustering:** Gene- and OCR-based cell-type clustering recovered major immune-cell lineages and provided the cellular framework for downstream regulatory network analysis.
 
 * **Myeloid-associated regulatory components:** Identified myeloid-enriched genes as candidate regulatory network targets and myeloid-enriched OCRs as candidate cis-regulatory elements.
