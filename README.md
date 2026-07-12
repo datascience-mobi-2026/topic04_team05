@@ -21,8 +21,8 @@ Data Analysis Project · Summer Semester 2026
 - [Results](#results)
   - [PC-based clustering captures consistent cell lineages](#pc-based-clustering-captures-consistent-cell-lineages)
   - [Variable enhancers dominate myeloid-specific OCRs over promoters](#variable-enhancers-dominate-myeloid-specific-OCRs-over-promoters)
-    - [Signal variability of promoters and enhancers](#1-signal-variability-of-promoters-and-enhancers)
-    - [Myeloid-specific OCR enrichment](#2-myeloid-specific-ocr-enrichment)
+      - [Signal variability of promoters and enhancers](#signal-variability-promoters-enhancers)
+      - [Myeloid-specific OCR enrichment](#myeloid-specific-ocr-enrichment)
   - [Cell-type-derived gene clusters reflect lineage-specific functions](#cell-type-derived-gene-clusters-reflect-lineage-specific-functions)
   - [Myeloid-specific OCR accessibility drives Alox5ap expression](#myeloid-specific-ocr-accessibility-drives-alox5ap-expression)
   - [Myeloid-associated TF motifs link to immune functions](#myeloid-associated-tf-motifs-link-to-immune-functions)
@@ -146,6 +146,8 @@ Relevant notebooks:
 
 In this part of the analysis, we aimed to determine which types of OCRs characterize myeloid-associated chromatin accessibility. This allowed us to better describe the candidate regulatory elements contributing to the putative gene regulatory network underlying myeloid cell identity.
 
+<a id="signal-variability-promoters-enhancers"></a>
+
 #### 1. Signal Variability of Promoters and Enhancers
 
 We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $>1\text{ kb}$ to the next gene (matching the definition from Yoshida *et al.* )
@@ -156,6 +158,8 @@ To quantify accessibility variability across the cell types, we used the **Gini 
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
 As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
+
+<a id="myeloid-specific-ocr-enrichment"></a>
 
 #### 2. Myeloid-Specific OCR Enrichment
 
@@ -335,6 +339,7 @@ Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichm
 <a id="key-highlights--findings"></a>
 <details open>
 <summary><h2>Key Highlights & Findings</h2></summary>
+
 * **Lineage-consistent clustering:** Gene- and OCR-based cell-type clustering recovered major immune-cell lineages and provided the cellular framework for downstream regulatory network analysis.
 
 * **Myeloid-associated regulatory components:** Identified myeloid-enriched genes as candidate regulatory network targets and myeloid-enriched OCRs as candidate cis-regulatory elements.
