@@ -124,9 +124,8 @@ We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to 
 To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of Yoshida *et al.*[[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
-  <img src="data/figures/Gini_Density_Plot_Enhancer_Promoters_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
+  <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
-
 As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
 
 #### 2. Myeloid-Specific OCR Enrichment
@@ -153,7 +152,7 @@ The best-performing K-Means and hierarchical approaches identified substantially
 </details>
 
 <p align="center">
-  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promoters_vs_Enhancers_recreation_ReadMe.png" alt="Bar_plot_promoters_vs_enhancers" width="700">
+  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Bar_plot_promoters_vs_enhancers" width="700">
 </p>
 
 As visualized in the bar graph, the vast majority of these myeloid-specific OCRs are distal enhancers:
