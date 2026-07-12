@@ -260,7 +260,7 @@ Thus, robust identification of gene regulatory network edges and nodes will requ
 
 ### Myeloid-associated TF motifs link to immune functions
 Relevant notebooks:
-* [TF motif enrichment analysis](scripts/3.0%20Transcriptionactor%20Activity.ipynb)
+* [TF motif enrichment analysis](scripts/3.0%20Transcription%20Factor%20Activity.ipynb)
 * [Regression-based thresholds](scripts/2.4_Regression_Analysis.ipynb)
 
 Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
