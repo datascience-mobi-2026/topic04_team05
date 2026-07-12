@@ -266,24 +266,24 @@ Relevant notebooks:
 * [TF motif enrichment analysis](scripts/3.0%20Transcription%20Factor%20Activity.ipynb)
 * [Regression-based thresholds](scripts/2.4_Regression_Analysis.ipynb)
 
-To identify transcription factor (TF) motifs associated with myeloid‑specific regulatory activity, we first quantified motif enrichment in myeloid‑specific open chromatin regions (OCRs). For each motif, we counted how often it occurred in OCRs accessible in myeloid cell types compared to all other cell types. A chi‑square test was used to assess statistical overrepresentation, and Benjamini–Hochberg correction was applied to control the false‑discovery rate. This procedure yielded a ranked list of TF motifs enriched in myeloid‑specific OCRs.
 
-To connect these motifs to potential target genes, we combined correlation‑based filtering with regression‑based prioritization. OCR–gene associations were retained only when both correlation and regression coefficients supported a positive relationship between motif‑bearing OCR accessibility and gene expression. (hier eine erklärung warum das gemacht wurde!!!!)
+As a final step, we aimed to identify candidate transcription factors (TFs) that may regulate our putative gene regulatory network. We therefore quantified TF motif enrichment in myeloid-specific OCRs, yielding a ranked list of motifs enriched in regulatory regions associated with myeloid cell identity.
 
-Genes linked to myeloid‑accessible TF motifs displayed Gene Ontology (GO) enrichments characteristic of innate immune function. Enriched categories included chemokine receptor binding, vacuolar lumen‑associated processes, and other pathways relevant to myeloid inflammatory responses. These GO enrichments provide functional context for the TF motifs identified through statistical enrichment in myeloid‑specific OCRs and 
-<details>
-<summary><strong>Details on motif selection and gene linkage</strong></summary>
+To connect these motifs to potential target genes, motif-bearing OCRs were linked to genes using the previously established correlation- and regression-based associations.
 
-Motifs were selected based on their overrepresentation in myeloid‑specific OCRs. For each motif, we quantified how frequently the TF-motif was found in OCRs that were previously linked to myeloid cell identity compared to all other OCRs. hi‑square testing was used to identify motifs with statistically significant enrichment in myeloid‑identity‑related OCRs. Yates correction was applied within the chi‑square test, and Benjamini–Hochberg correction was used to adjust p‑values across all motifs.
+<details> <summary><strong>Details on motif selection and gene linkage</strong></summary>
 
-After identifying OCRs that contained the enriched TF motifs, we linked these OCRs to genes using correlation‑based filtering and regression‑based scoring from earlier steps in the pipeline. This allowed us to obtain gene sets associated with each motif group. These gene sets were then used as input for GO enrichment analysis, providing functional annotations for genes connected to myeloid‑accessible TF motifs.
+For each motif, we compared its frequency in myeloid-specific OCRs with its frequency in all other OCRs. Motif overrepresentation was assessed using a chi-square test with Yates correction, and Benjamini–Hochberg correction was applied to control the false discovery rate across all tested motifs.
+
+OCRs were preselected using correlation-based filtering. The final set of OCRs containing the most enriched TF motifs was then linked to genes using regression-based thresholding. This allowed us to identify genes that were not only located near these OCRs but whose expression was also associated with their accessibility. The resulting motif-associated gene sets were used as input for GO enrichment analysis.
 
 </details>
 
-For candidate prioritization, we focused on motifs enriched in myeloid‑specific OCRs and examined the genes linked to these motifs through correlation and regression filtering. GO enrichment analysis of these genes highlights biological processes consistent with myeloid cell identity, providing functional support for the inferred regulatory relationships.
-#wäre super, wenn irgendjemand hier noch mal das Bild reinmachen würde, ich kann das leider nicht generieren
-#ToDo
--> ref 5 einbauen
+To assess the biological plausibility of the identified TF candidates, we performed GO enrichment analysis on their associated genes.
+
+<p align="center"> <img src="data/figures/GO_TFs.svg" alt="GO_Enrichment_TF_Motifs" width="700"> </p>
+
+Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichments characteristic of innate immune function, including chemokine receptor binding, vacuolar lumen-associated processes, and pathways related to myeloid inflammatory responses. These enrichments provide functional context for the identified TF motifs and their putative regulatory targets. Notably, KLF4, one of the recovered TF candidates, is a known regulator of monocyte differentiation [5], supporting the ability of our pipeline to identify TFs relevant to myeloid differentiation.
 
 ## Key Highlights & Findings
 * **Lineage-consistent clustering:** Gene- and OCR-based cell-type clustering recovered major immune-cell lineages and provided the cellular framework for downstream regulatory network analysis.
