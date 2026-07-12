@@ -38,7 +38,7 @@ Although immune cells share the same genomic sequence within an organism, they d
 
 Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of Assay for Transposase-Accessible Chromatin (ATAC)-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [[2]](#ref-2). 
 
-A major milestone was achieved by Yoshida *et al*. who systematically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida *et al*., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
+A major milestone was achieved by Yoshida *et al*. who systematically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida *et al*., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and to identify candidate edges and nodes of a putative gene regulatory network associated with myeloid cell identity.
 
 </details>
 
@@ -69,7 +69,6 @@ For downstream analysis, chromatin-accessibility values for each OCR were assemb
   </li>
 </ul>
 
-<p>
 
 The QC metrics reported by Yoshida *et al.* fulfilled typical requirements for ATAC-seq read quality [[4]](#ref-4), and we therefore did not exclude any cell types based on QC criteria. However, since a newer version of the genomic blacklist was available, we applied this updated blacklist and removed 3,908 additional high-signal regions from the OCR set.
 
@@ -89,7 +88,7 @@ Finally, downstream OCR–gene association analyses were restricted to genes tha
 <details open>
 <summary><h3>PC-based clustering captures consistent cell lineages</h3></summary>
 
-Relevant Notebooks:
+Relevant notebooks:
 * [OCR-based clustering](scripts/1.3_Cell_type_clustering.ipynb)
 * [Gene expression-based clustering](scripts/2.1%20BasedOn1.3ConsistencyBetweenModalities.ipynb)
 
@@ -102,7 +101,7 @@ As an initial dimensionality-reduction approach, we used principal component ana
 
 To assess whether cell types grouped according to known biological lineages, we performed unsupervised clustering separately on OCR accessibility and gene-expression data. In both modalities, only cell types present in both the ATAC-seq and RNA-seq datasets were retained, allowing direct comparison between accessibility-based and expression-based clustering.
 
-For the OCR-based analysis, we first used all OCRs that passed the systematic analysis filter from *Yoshida et al.* to reduce noise. After an initial PCA, the major lineage structure was already visible, although some overlap remained between myeloid and non-myeloid cell types. Since many OCRs showed very low variance across cell types, we removed low-variance OCRs and retained the most variable OCRs for downstream clustering. This largely preserved the previously observed structure while reducing the dimensionality of the input matrix.
+For the OCR-based analysis, we first used all OCRs that passed the systematic analysis filter from Yoshida *et al.* to reduce noise. After an initial PCA, the major lineage structure was already visible, although some overlap remained between myeloid and non-myeloid cell types. Since many OCRs showed very low variance across cell types, we removed low-variance OCRs and retained the most variable OCRs for downstream clustering. This largely preserved the previously observed structure while reducing the dimensionality of the input matrix.
 
 Cell types were then represented in principal component space. We applied several complementary clustering approaches. 
 
@@ -152,7 +151,7 @@ In this part of the analysis, we aimed to determine which types of OCRs characte
 
 We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $>1\text{ kb}$ to the next gene (matching the definition from Yoshida *et al.* )
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of Yoshida *et al.*[[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
+To quantify accessibility variability across the cell types, we used the **Gini coefficient** (also following the approach of Yoshida *et al.* [[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
@@ -194,7 +193,7 @@ As visualized in the bar graph, the vast majority of these myeloid-specific OCRs
 
 To ensure that this finding was not merely explained by the generally high abundance of enhancer-like OCRs in the global OCR background, we performed a Chi-squared ($\chi^2$) test comparing enhancer-like and promoter-like OCR frequencies between the myeloid-specific OCR set and the remaining OCR background. This showed that enhancer-like OCRs were significantly enriched among myeloid-specific OCRs ($p < 0.0001$).
 
-Ultimately, this analysis suggests that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
+Ultimately, this analysis suggests that myeloid differentiation is predominantly associated with changes of distal enhancers rather than changes at proximal promoters.
 
 </details>
 
@@ -238,7 +237,7 @@ We therefore selected k = 11 as the final gene-clustering solution. This choice 
 </details>
 
 
-To validate the gene clustering, we used Gene Ontology (GO) enrichment and determined the biological function of the different clusters. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for this centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways. The cluster of granulocytes exhibits genes associated with granules.
+To validate the gene clusters, we used Gene Ontology (GO) enrichment and determined the biological functions associated with each cluster. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for each respective centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways. The cluster of granulocytes exhibits genes associated with granule-related functions.
 
 <p align="center">
   <img src="data/figures/2.2 GO enrichment across clusters original.png" alt="GO enrichment across clusters" width="700">
@@ -364,9 +363,9 @@ Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichm
 
 * **TF-centered network refinement:** Integrate TF motif enrichment with cell-type-specific TF expression profiles to refine candidate gene regulatory networks in myeloid cells.
 
-* **Improved OCR–gene linking:** Incorporate additional evidence, such as genomic distance, or motif content, to better prioritize candidate OCR–gene edges.
+* **Improved OCR–gene linking:** Incorporate additional evidence, such as genomic distance or motif content, to better prioritize candidate OCR–gene edges.
 
-* **Experimental validation:** Validate prioritized regulatory links using targeted perturbation approaches, such as CRISPR interference, or deletion of candidate regulatory elements.
+* **Experimental validation:** Validate prioritized regulatory links using targeted perturbation approaches, such as CRISPR interference or deletion of candidate regulatory elements.
 
 </details>
 
