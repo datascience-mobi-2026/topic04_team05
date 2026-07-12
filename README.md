@@ -1,11 +1,18 @@
-# topic04_team05
-ATAC-ing Myeloid Cell Identity
+<div align="center">
 
-Jordan, E., Karlein, J., Reisert, M., Schreiber, J.
+<sub>topic04_team05</sub>
 
-Topic 4.5: Gene Regulation of Immune Cells; Supervisor: Dr. Alexander Sasse
+# ATAC-ing Myeloid Cell Identity
 
-Bachelor Molecular Biotechnology - IPMB, Data Analysis Project - Summer Semester 2026
+**Gene Regulation of Immune Cells · Topic 4.5**
+
+Jordan, E. · Karlein, J. · Reisert, M. · Schreiber, J.  
+Supervisor: Dr. Alexander Sasse
+
+Bachelor Molecular Biotechnology · IPMB  
+Data Analysis Project · Summer Semester 2026
+
+</div>
 
 ## Table of Contents
 
