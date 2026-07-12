@@ -5,12 +5,12 @@ import pandas as pd
 try:
     fetch_df("df_atac_seq_with_genomic_regions")
 except:
-    ###Jans version der annotierten atac-Daten importieren
+    ### Annotate atac seq data
 
     df_gene_annotation = fetch_df("df_gene_annotation")
     df_atac_seq = fetch_df("df_atac_seq_new_blacklist")
 
-    # Funktion, um Chromosomenangaben aus beiden Dataframes anzugleichen
+    # clean chromosome naming conventions
     def clean_chrom(chrom_val): 
         c = str(chrom_val).strip() 
         if c.isdigit() or c in ['X', 'Y', 'MT', 'M']: 
@@ -63,7 +63,7 @@ except:
             s = all_starts[x]
             e = all_ends[x]
             
-            # Liegt der Peak im Genbereich?
+            # check  if peak within gene region
             if (s <= summit <= e) or (e <= summit <= s):
                 raw_starts = all_exon_starts[x]
                 raw_ends = all_exon_ends[x]
@@ -71,14 +71,14 @@ except:
                 current_exon_starts = [int(i) for i in raw_starts.split(',') if i.strip().isdigit()]
                 current_exon_ends = [int(i) for i in raw_ends.split(',') if i.strip().isdigit()]
                 
-                # Jetzt gehen wir sauber die Exon-Grenzwerte durch
+                # iterate through exon ends
                 for i in range(len(current_exon_ends)):
                     ee = current_exon_ends[i]
                     es = current_exon_starts[i]
                     if (es <= summit <= ee) or (ee <= summit <= es): 
                         return "exon"
                 
-                # Wenn kein Exon getroffen wurde, aber das Gen gematched hat -> Intron
+                #no matching exon -> intron
                 return "intron"
                 
         return "intergenic"
@@ -96,7 +96,7 @@ except:
     save_df(df_atac_seq_genomic_region, "df_atac_seq_with_genomic_regions")
 
     ##
-    #Erstelle einen df, der nur die Celltypes enthält, die sowohl in ATAC als auch RNA seq enthalten sind
+    #df which only contains cell types within both RNA- and ATAC seq
     ##
     df_atac_seq_genomic_region_metadata = df_atac_seq_genomic_region.loc[:, df_atac_seq_genomic_region.columns[0:9]]
 
