@@ -149,13 +149,14 @@ In this part of the analysis, we aimed to determine which types of OCRs characte
 
 #### 1. Signal Variability of Promoters and Enhancers
 
-We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $>1\text{ kb}$ to the next gene (matching the definition from Yoshida *et al.* )
+We defined **Promoters** as OCRs located within a distance of $<1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $>1\text{ kb}$ to the next gene (matching the definition from Yoshida *et al.*).
 
 To quantify accessibility variability across the cell types, we used the **Gini coefficient** (also following the approach of Yoshida *et al.* [[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
+
 As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
 
 <a id="myeloid-specific-ocr-enrichment"></a>
