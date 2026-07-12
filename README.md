@@ -35,6 +35,16 @@ Although immune cells share the same genomic sequence within an organism, they d
 ## Methods
 
 
+<details>
+<summary><strong>Methodological details for our QC and Data Cleanup</strong></summary>
+The QC metrics reported by *Yoshida et al.* fulfilled typical requirements for ATAC-seq read quality [[4]](#ref-4), and we therefore did not exclude any cell types based on QC criteria. However, since a newer version of the genomic blacklist was available, we applied this updated blacklist and removed 3,908 additional high-signal regions from the OCR set.
+
+For all analyses integrating chromatin accessibility and gene expression, we restricted the dataset to cell types that were present in both the ATAC-seq and RNA-seq data. This ensured that OCR accessibility and gene-expression patterns could be compared directly across the same set of cell types.
+
+Finally, downstream OCR–gene association analyses were restricted to genes that were present in the ATAC-seq annotation of nearby genes. Some gene identifiers in the RNA-seq file appeared to be inconsistent with the ATAC-seq annotation, and at least one entry, the gene labelled `"a"` near the end of the alphabetically sorted file, likely represents an annotation or parsing artifact. We therefore used the overlap between RNA-seq genes and ATAC-seq-annotated nearby genes as a conservative gene set for downstream integration.
+
+</details>
+
 ## Results
 
 ### PC-based clustering captures consistent cell lineages
@@ -255,6 +265,9 @@ Using the previously determined cell-line specific OCRs we were able to filter f
 [3] Yoshida et al. (2019). The cis-Regulatory Atlas of the Mouse Immune System. *Cell*, 176(4), 897–912.
 
 <a id="ref-4"></a>
-[4] Feinberg et al. (2007). The Kruppel-like factor KLF4 is a critical regulator of monocyte differentiation. *EMBO Journal*, 26(18), 4138–4148.
+[4] Yan et al. (2020). From reads to insight: a hitchhiker's guide to ATAC-seq data analysis. *Genome Biology*, 21, 22.
+
+<a id="ref-5"></a>
+[5] Feinberg et al. (2007). The Kruppel-like factor KLF4 is a critical regulator of monocyte differentiation. *EMBO Journal*, 26(18), 4138–4148.
 
 </details>
