@@ -45,9 +45,9 @@ In this part of the analysis, we aimed to determine which type of OCRs drive the
 
 #### 1. Signal Variability of Promoters and Enhancers
 
-We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene. 
+We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene (matching the definiton from *Yoshida et al. [3]* )
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (following the approach of *Yoshida et al.* [3]). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
 
 <p align="center">
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Cool plot I wanna talk about" width="700">
@@ -57,9 +57,26 @@ As shown in this density plot (which reads like a histogram), the average Gini c
 
 #### 2. Myeloid-Specific OCR Enrichment
 
-To link this variability directly to lineage commitment, we performed a PC-based cell clustering to identify genes uniquely expressed in the myeloid cell cluster by using a [mean-based approach](#myeloid-specific_gene_identification).
+<a id="myeloid-specific_OCR_identification"></a>
 
-Using these myeloid-specific genes, we identified the specific OCRs that correlate significantly with them via **Spearman rank correlation** within a genomic distance window of $< 100\text{ kb}$. These elements were classified as myeloid-specific OCRs.
+To link enhancer variability to lineage-associated chromatin accessibility, we identified OCRs with preferential accessibility in myeloid cells. Because OCR clustering was computationally demanding and sensitive to overall accessibility levels, we used Gini-based preselection and aggregated related cell types into mean accessibility profiles before clustering.
+
+Using both KMeans and hierarchical clustering, we identified myeloid-associated OCR sets and compared their overlap. The intersection of both approaches showed strong myeloid-specific accessibility and was therefore used as a robust candidate set of myeloid-specific OCRs for downstream analysis.
+
+<details>
+<summary><strong>Methodological details for our OCR identification</strong></summary>
+Our goal was to identify OCRs with preferential accessibility in myeloid cells, ideally including OCRs specific to myeloid subpopulations. OCR clustering presented three main challenges.
+
+First, the number of OCRs exceeded our computational capacities. Initial clustering attempts using the full OCR set were computationally demanding and did not yield clusters with clear cell-type-associated accessibility patterns. We therefore reduced the OCR set before clustering.
+
+Second, the choice of filtering metric strongly influenced the resulting clusters. Selecting OCRs with the highest variance did not produce biologically useful clustering, as the resulting clusters mainly differed in overall accessibility rather than cell-type specificity. This was likely because variance was strongly correlated with absolute accessibility levels. Filtering based on ANOVA F-statistics produced similarly unsatisfactory cluster structures. In contrast, filtering based on the highest Gini coefficients yielded more interpretable OCR clusters, as the Gini coefficient prioritizes OCRs with uneven accessibility across cell types.
+
+Third, classical clustering approaches in the full cell-type space, as well as PCA-based dimensionality reduction, did not produce stable and biologically meaningful OCR clusters. PCA also introduced the additional challenge of recovering cell-type specificity from PC loadings. We therefore used our previous cell-type clustering results to aggregate related cell types into mean accessibility profiles. This biologically guided dimensionality reduction preserved lineage-associated accessibility patterns while reducing the complexity of the OCR matrix.
+
+Using these grouped mean accessibility profiles, we performed both KMeans and hierarchical clustering with different distance metrics and linkage methods. We evaluated the resulting clusterings using silhouette score analysis, centroid accessibility profiles, and direct comparison between KMeans- and hierarchical-clustering-derived OCR sets.
+
+The best-performing KMeans and hierarchical approaches identified substantially overlapping myeloid-associated OCR sets, with an intersection-over-union of 0.5809. OCRs selected by both methods showed markedly higher accessibility in myeloid cells compared with non-myeloid cells, with a mean myeloid-vs-non-myeloid z-transformed accessibility difference of 1.71 and a median difference of 1.77. We therefore used the intersection of both myeloid-associated OCR sets as a robust candidate set of myeloid-specific OCRs.
+</details>
 
 <p align="center">
   <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Cool plot I wanna talk about" width="700">
@@ -71,20 +88,40 @@ As visualized in the bar graph, the vast majority of these myeloid-specific OCRs
 
 To ensure that this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
 
-Ultimately, this analysis proves that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
+Ultimately, this analysis suggests that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
 
 
 ### Cell-type-derived gene clusters reflect lineage-specfic functions
 
-Previous results have confirmed that cell types can be clustered based on their gene expression. We therefore assumed that clustering is also possible the other way around. By grouping genes based on their cell-type specific expression, we aimed to determine a myeloid-specific gene set.
+Previous results have confirmed that cell types can be clustered based on their gene expression. We therefore hypothesized that clustering is also possible the other way around. By grouping genes based on their cell-type specific expression, we aimed to determine a myeloid-specific gene set.
 
-We tried different methods to perform cell-type-derived gene clustering, including clustering all genes based on their expression profile across cell types, clustering the top 100 most variable genes based on all cell types, and clustering genes based on cell-type-derived principal components. However, these methods did not result in good clustering. The clusters contained highly different numbers of genes. Bigger clusters did not show enrichment for specific biological functions at all, whereas small clusters were only enriched in genes related with protein biosynthesis.
+Following the workflow established for [OCR clustering](#myeloid-specific_OCR_identification), we focused on genes with uneven expression across cell types by selecting the top 10% of genes with the highest Gini coefficients. Related cell types were then aggregated into broader cell groups based on our previous gene-expression-based cell clustering. For each gene, expression values were z-transformed across cell types and averaged within these related cell groups.
 
-Therefore, we decided to only use the top 10 percentile of most variable genes based on the gini coefficient. Subsequently, we aggregated the cell types into cell groups which had been determined by gene-derived cell clustering. The aggregation was performed by calculating the mean gene expression within cell groups and z-transform the expression per gene. Next, we performed k-means clustering and determined the optimal number of clusters by using the silhouette score. We visualized the mean gene expression across cell groups in the different centroids for k=10 and k=11 because this cluster amounts showed promising results. 
+Using this reduced gene-by-cell-group matrix, we performed KMeans clustering and evaluated different cluster numbers using silhouette score analysis and centroid interpretability. Based on these criteria we selected k = 11 as the final gene-clustering solution.
 
 <p align="center">
-  <img src="data/figures/2.2_gene_expression_both_10_and_11.png" alt="Gene expression across clusters" width="700">
+  <img src="data/figures/2.2 gene expression k=11.png" alt="Gene expression across cluster k=11" width="700">
 </p>
+
+<details>
+<summary><strong>Methodological details for gene-expression-based clustering</strong></summary>
+
+We initially tested several approaches for clustering genes based on their expression profiles across cell types. These included clustering all genes, clustering only the top 100 most variable genes, and clustering genes after PCA-based dimensionality reduction. However, these approaches did not produce biologically useful clustering results. Some clusters contained very large numbers of genes without enrichment for specific biological functions, whereas smaller clusters were mainly enriched for broad housekeeping processes such as protein biosynthesis. This suggested that these approaches were either dominated by general expression strength or failed to capture lineage-associated expression patterns in a stable way.
+
+To address this, we used the Gini coefficient as a filtering criterion, analogous to the OCR-clustering strategy described above. We retained the top 10% of genes with the highest Gini coefficients, thereby enriching the input for genes with uneven, cell-type-associated expression across the immune-cell panel.
+
+We then reduced dimensionality by aggregating related cell types into cell groups. These groups were based on the previously established gene-expression-derived cell clustering. For each gene, expression values were z-transformed across cell types to make genes comparable regardless of their absolute expression level. We then calculated the mean z-transformed expression within each related cell group, resulting in a reduced gene-by-cell-group matrix.
+
+Using this grouped mean expression matrix, we performed KMeans clustering and evaluated different values of k using silhouette score analysis and centroid heatmaps. 
+<p align="center">
+  <img src="data/figures/2.2_gene_expression_both_10_and_11.png" alt="Gene expression across clusters k=10 and k=11" width="700">
+</p>
+Both k = 10 and k = 11 produced promising centroid structures and were therefore inspected in more detail. The k = 10 solution captured several broad lineage-associated gene-expression patterns, but some biologically distinct programs remained merged. In contrast, k = 11 provided slightly higher resolution and separated additional interpretable gene clusters without excessive fragmentation.
+
+We therefore selected k = 11 as the final gene-clustering solution. This choice was supported by our downstream Gene Ontology enrichment analysis, where most k = 11 clusters showed functional enrichments consistent with the cell groups in which they had the highest centroid expression.
+
+</details>
+
 
 To validate the gene clustering, we used gene ontology enrichment and determined the biological function of the different clusters. For k=11, the enriched GO terms matched the cell groups with the highest gene expression for this centroid. Only cluster 5, which was related to dendritic and epithelial cells, and cluster 4, related to mature T-cells, did not show significant enrichment in GO terms. The cluster related to monocytes and macrophages is enriched in lysosomal pathways and the cluster of granulocytes exhibits genes associated with granules.
 
@@ -92,7 +129,7 @@ To validate the gene clustering, we used gene ontology enrichment and determined
   <img src="data/figures/2.2 GO enrichment across clusters original.png" alt="GO enrichment across clusters" width="700">
 </p>
 
-<a id="myeloid-specific_gene_identification"></a>
+
 Our second approach to identify meyloid-specific genes was to calculate the mean gene expression of myeloid cells and the other cell types after z-transformation. The 250 genes with the highest difference in mean between both groups were analysed by gene ontology enrichment. 
 
 <p align="center">
