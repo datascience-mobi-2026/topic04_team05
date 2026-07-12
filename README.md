@@ -93,7 +93,7 @@ To quantify accessibility variability across the cell types, we used the **Gini 
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
 
-As shown in this density plot (which reads like a histogram), the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
+As shown in the density plot, the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
 
 #### 2. Myeloid-Specific OCR Enrichment
 
