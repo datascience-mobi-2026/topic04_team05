@@ -330,7 +330,7 @@ To assess the biological plausibility of the identified TF candidates, we perfor
 
 <p align="center"> <img src="data/figures/GO_TFs.svg" alt="GO_Enrichment_TF_Motifs" width="700"> </p>
 
-Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichments characteristic of innate immune function, including chemokine receptor binding, vacuolar lumen-associated processes, and pathways related to myeloid inflammatory responses. These enrichments provide functional context for the identified TF motifs and their putative regulatory targets. Notably, KLF4, one of the recovered TF candidates, is a known regulator of monocyte differentiation [5], supporting the ability of our pipeline to identify TFs relevant to myeloid differentiation.
+Genes associated with OCRs carrying myeloid-enriched TF motifs showed GO enrichments characteristic of innate immune function, including chemokine receptor binding, vacuolar lumen-associated processes, and pathways related to myeloid inflammatory responses. These enrichments provide functional context for the identified TF motifs and their putative regulatory targets. Notably, KLF4, one of the recovered TF candidates, is a known regulator of monocyte differentiation [[5]](#ref-5), supporting the ability of our pipeline to identify TFs relevant to myeloid differentiation.
 
 </details>
 
