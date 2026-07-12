@@ -108,7 +108,11 @@ To connect myeloid-enriched OCRs with potential target genes and infer candidate
 <details>
 <summary><strong>Details on our choice of Elastic Net</strong></summary>
 
-#ToDo
+We decided to use Elastic Net for because of its two main advantages over ordinary least squares (OLS) regression. Firstly, OLS tends to be fairly unstable within it's asignment of coefficients, especially for correlated input variables. E.g. if two OCRs are heavily correlated and also correlated with gene expression, this "effect" could be split between them or one could be positive by a factor of two, the other negative with a factor of one. Secondly, OLS has no mechanism which enforced a selection of important features, often leading to $R^2$ values of 100% because we often had more OCRs (input variables) than cell types (samples to predict), therefore the pseudo-inverse could (almost perfectly) predict gene expression, which is biologically highly implausible. OLS was therefore solely used as a statistical upper estimate of the explainatory possibilities of linear regression models in general.
+
+The loss function of Elastic Net adds two additional regularization terms: Ridge and Lasso. Ideally, Ridge regularization spreads out the influence of correlated variables, leading to more stable coefficients with more evenly distributed signal. Meanhwile, Lasso regularization enforces a feature selection, eleviating the problem of perfect $R^2$ scores partly. Since the strength of these regularizations and their magnitude relative to each other are hyperparameters, we tested for ideal parameters beforehand.
+
+That being said, our utilization of these techniques still lead to unrealisitcially high $R^2$ values of 100% especially when limiting our sammples to be predicted to only the myeloid cells. We also still had the problem, that especially negative coefficients still largely showed positive correlations, which are probably still artefacts from correlated OCRs.
 
 </details>
 
@@ -134,7 +138,7 @@ Thus, robust identification of gene regulatory network edges and nodes will requ
 
 Using the previously determined cell-line specific OCRs we were able to filter for TF, which are the most significantly enriched in myleoid-specific OCRs. These TFs can then be used to discover OCR-clusters, which are linked to myleoid specific TFs. The "Gene Ontology" database can then be used to determine effects of the TF 
 
-## 🚀 Key Highlights & Findings
+## Key Highlights & Findings
 
 * **Lineage-Consistent Clustering:** Successfully generated gene- and OCR-based cell clusterings using Principal Component Analysis (PCA) that align with established cell lineages.
 * **Myeloid-Specific Genes:** Identified a distinct set of myeloid-specific genes uniquely expressed within the targeted cell groups.
@@ -142,7 +146,7 @@ Using the previously determined cell-line specific OCRs we were able to filter f
 * **Genomic Validation:** Verified regulatory interactions visually via genomic track plots for key myeloid-specific genes.
 * **Transcription Factor (TF) Profiling:** Identified unique TF-binding motifs within the myeloid-specific OCRs that correlate significantly with innate immune functions.
 
-## 🔮 Future Directions
+## Future Directions
 
 * **Non-Linear Modeling:** Implement machine learning approaches, such as **Random Forests**, to uncover complex, non-linear regulatory relationships.
 * **Network Refinement:** Integrate TF motif data with cell-type-specific TF expression profiles to construct and refine gene regulatory networks in myeloid cells.
