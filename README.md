@@ -97,7 +97,7 @@ In this part of the analysis, we aimed to determine which types of OCRs characte
 
 We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene (matching the definiton from *Yoshida et al.* )
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*[[3]](#ref-3)). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
   <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
