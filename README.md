@@ -59,7 +59,7 @@ Most cell types initially assigned to the myeloid group clustered together, and 
 This supports the central assumption that myeloid-associated OCR and gene-expression patterns capture biologically meaningful lineage structure. At the same time, differences between OCR-based and gene-expression-based clustering, such as the positioning of stem/progenitor-like and dendritic-cell-associated populations, suggest that chromatin accessibility and transcriptional state capture related but non-identical aspects of cell identity.
 
 ### Variable enhancers dominate myeloid-specific OCRs over promoters
-#### Analysis of OCRs Driving Myeloid Cell Differentiation
+#### Analysis of OCRs associated with myeloid cell differentiation
 
 In this part of the analysis, we aimed to determine which types of OCRs characterize myeloid-associated chromatin accessibility. This allowed us to better describe the candidate regulatory elements contributing to the putative gene regulatory network underlying myeloid cell identity.
 
@@ -67,10 +67,10 @@ In this part of the analysis, we aimed to determine which types of OCRs characte
 
 We defined **Promoters** as OCRs located within a distance of $< 1\text{ kb}$ to the closest gene, while **Enhancers** represent distal regulatory elements which exceed a distance of  $ 1\text{ kb}$ to the next gene (matching the definiton from *Yoshida et al. [3]* )
 
-To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*). The Gini coefficient is a highly effective metric for this analysis because it measures the inequality of a distribution better than standard deviation:
+To quantify accessibility variability across the cell types, we used the **Gini Coefficient** (also following the approach of *Yoshida et al.*). The Gini coefficient is well suited for this analysis because it captures uneven accessibility across cell types and is therefore less directly focused on absolute signal magnitude than variance-based measures.
 
 <p align="center">
-  <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Cool plot I wanna talk about" width="700">
+  <img src="data/figures/Gini_Density_Plot_Enhancer_Promotors_Poster_final.png" alt="Gini_Densitiy_Plot_Enhancers_Promoters" width="700">
 </p>
 
 As shown in this density plot (which reads like a histogram), the average Gini coefficient in **Enhancer OCRs** is significantly higher compared to **Promoter OCRs** ($0.465 \text{ vs. } 0.302, \ p < 0.0001$). This indicates that enhancer OCRs are highly variable and might play a more critical role in cell-type-specific regulation compared to promoters.
@@ -99,14 +99,14 @@ The best-performing KMeans and hierarchical approaches identified substantially 
 </details>
 
 <p align="center">
-  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Cool plot I wanna talk about" width="700">
+  <img src="data/figures/Fraction_of_myeloid_specific_OCRs_Promotors_vs_Enhancers_recreation_ReadMe.png" alt="Bar_plot_promoters_vs_enhancers" width="700">
 </p>
 
 As visualized in the bar graph, the vast majority of these myeloid-specific OCRs are distal enhancers:
 * **Distal Enhancers:** 98.5%
 * **Promoters:** 1.5%
 
-To ensure that this finding was not an artifact of the fact that enhancers are generally overrepresented in the entire global OCR background set, we performed a **Chi-squared ($\chi^2$) test**. The test proved that this massive enrichment in the myeloid cluster is highly significant ($p < 0.0001$), even when compensating for the background distribution. 
+To ensure that this finding was not merely explained by the generally high abundance of enhancer-like OCRs in the global OCR background, we performed a Chi-squared ($\chi^2$) test comparing enhancer-like and promoter-like OCR frequencies between the myeloid-specific OCR set and the remaining OCR background. This showed that enhancer-like OCRs were significantly enriched among myeloid-specific OCRs ($p < 0.0001$).
 
 Ultimately, this analysis suggests that myeloid differentiation is primarily driven by the selective opening of distal enhancers rather than changes at proximal promoters.
 
