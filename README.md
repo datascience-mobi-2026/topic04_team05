@@ -198,6 +198,7 @@ Thus, robust identification of gene regulatory network edges and nodes will requ
 <p align="center">
   <img src="data/figures/Alox5Ap_complete.png" alt="genomic track plot for Alox5Ap with all cell types" width="700">
 </p>
+<details>
 
 ### Myeloid-associated TF motifs link to immune functions
 
