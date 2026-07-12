@@ -15,6 +15,19 @@ Data Analysis Project · Summer Semester 2026
 </div>
 
 ## Table of Contents
+- [Introduction](#introduction)
+- [Methods](#methods)
+- [Results](#results)
+  - [PC-based clustering captures consistent cell lineages](#pc-based-clustering-captures-consistent-cell-lineages)
+  - [Variable enhancers dominate myeloid-specific OCRs over promoters](#variable-enhancers-dominate-myeloid-specific-ocrs-over-promoters)
+    - [Signal variability of promoters and enhancers](#1-signal-variability-of-promoters-and-enhancers)
+    - [Myeloid-specific OCR enrichment](#2-myeloid-specific-ocr-enrichment)
+  - [Cell-type-derived gene clusters reflect lineage-specific functions](#cell-type-derived-gene-clusters-reflect-lineage-specific-functions)
+  - [Myeloid-specific OCR accessibility drives Alox5ap expression](#myeloid-specific-ocr-accessibility-drives-alox5ap-expression)
+  - [Myeloid-associated TF motifs link to immune functions](#myeloid-associated-tf-motifs-link-to-immune-functions)
+- [Key Highlights & Findings](#key-highlights--findings)
+- [Future Directions](#future-directions)
+- [References](#references)
 
 ## Introduction
 Although immune cells share the same genomic sequence within an organism, they differ strongly in morphology and function. In mice, as in humans, this diversity includes lymphoid and myeloid lineages with distinct cellular identities [[1]](#ref-1). Despite the vital importance of a functional immune system for the organism, critical gaps remain in our understanding of the differentiation cascade from hematopoietic stem cells into mature immune cells. Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of ATAC-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [[2]](#ref-2). A major milestone was achieved by Yoshida et al. who systemically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida et al., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and possible discover edges and nodes of a gene regulatory network, driving myeloid differentiation.
