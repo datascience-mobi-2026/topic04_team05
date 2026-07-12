@@ -8,16 +8,6 @@ from sklearn.metrics import f1_score, adjusted_mutual_info_score, precision_scor
 from typing import Iterable, Any
 from tqdm.auto import tqdm
 
-
-def _get_pc_bump(df_pcs: pd.DataFrame) -> int:
-    first_column = int(df_pcs.columns[0])
-    if first_column == 0:
-        return 1
-    if first_column == 1:
-        return 0
-    raise ValueError("Indexing of columns in df_pcs neither starts with 0 nor 1.")
-
-
 def _get_group_masks(
     df_pcs: pd.DataFrame, group_1: set, group_2: set
 ) -> tuple[pd.Series, pd.Series]:
@@ -38,7 +28,6 @@ def get_pc_pvalue_summary(
     """
     Return a summary DataFrame with one row per PC, sorted by ascending p-value.
     """
-    bump = _get_pc_bump(df_pcs)
     group_1_mask, group_2_mask = _get_group_masks(df_pcs, group_1, group_2)
 
     records = []
@@ -49,7 +38,7 @@ def get_pc_pvalue_summary(
         records.append(
             {
                 "original_column": pc,
-                "pc_number": int(pc) + bump,
+                "pc_number": int(pc),
                 "p_value": p_value,
             }
         )
