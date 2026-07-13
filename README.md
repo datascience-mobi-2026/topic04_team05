@@ -38,7 +38,7 @@ Although immune cells share the same genomic sequence within an organism, they d
 
 Traditionally, cellular identities have been characterized by analyzing the transcriptome via RNA sequencing. However, transcriptomics alone captures only the output of cellular decision-making and misses the upstream regulatory mechanisms. With the development of Assay for Transposase-Accessible Chromatin (ATAC)-sequencing, it has become possible to investigate the epigenome by genome-wide profiling of open chromatin regions [[2]](#ref-2). 
 
-A major milestone was achieved by Yoshida *et al*. who systematically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida *et al*., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and to identify candidate edges and nodes of a putative gene regulatory network associated with myeloid cell identity.
+A major milestone was achieved by Yoshida *et al*. who systematically paired ATAC-seq with RNA-seq data across 86 immune cell populations from mice [[3]](#ref-3). Using the mouse immune-cell regulatory atlas by Yoshida *et al*., we integrated chromatin accessibility, transcription factor (TF) activity, and gene expression to better understand the regulatory basis of myeloid differentiation and to identify candidate regulatory elements a putative gene regulatory network associated with myeloid cell identity.
 
 </details>
 
