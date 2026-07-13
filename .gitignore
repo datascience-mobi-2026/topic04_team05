@@ -6,6 +6,6 @@ __pycache__/
 /data/raw/*
 
 scripts/elastic_net_results_grouped_by_cells_globally_z_transformed 
-/data/processed
+/data/processed/*.csv
 scripts/elastic_net_coefficients_grouped_by_cells_globally_z_transformed
 data/regression_pkls/elastic_net_coefficients_grouped_by_cells_globally_z_transformed
